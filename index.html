@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port Bekçisi: sunucunda açık kalan kapıları bul</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f3;--ink:#14263a;--soft:#4d5f73;--line:#c3ccd5;--panel:#22374d;--tape:#f4cf3a;--risk:#d63f31;--ok:#2f9e6e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a26;--ink:#e6edf3;--soft:#9fb0c1;--line:#2c3f54;--panel:#1b2c40}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+main,header,footer{max-width:920px;margin:auto;padding:0 24px}
+header{display:flex;justify-content:space-between;padding-top:24px;font-weight:700}
+a{color:inherit;text-underline-offset:4px}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;font-stretch:72%;font-weight:800;margin:72px 0 20px;max-width:14ch}
+h2{font-size:1.6rem;font-stretch:80%;margin:72px 0 16px}
+p{max-width:60ch;color:var(--soft)}
+.panel{background:var(--panel);border-radius:6px;padding:22px;margin-top:40px;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.port{font:600 14px Archivo,system-ui,sans-serif;color:#fff;background:none;border:0;cursor:pointer}
+.port i{display:block;height:38px;margin-bottom:6px;background:#0a121c;border:2px solid #6d8299;border-radius:3px 3px 8px 8px;position:relative}
+.port i::after{content:"";position:absolute;top:5px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--c)}
+.port[aria-pressed=true] i{border-color:var(--tape)}
+.port:focus-visible{outline:2px solid var(--tape)}
+.note{background:var(--tape);color:#14263a;padding:14px 18px;margin-top:12px;min-height:5.5em}
+.legend{font-size:14px;margin-top:8px}
+ol{padding-left:1.2em;max-width:60ch}
+li{margin-bottom:12px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding-block:24px;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.panel{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><span>Port Bekçisi</span><a href="#nasil">Nasıl çalışacak?</a></header>
+<main>
+  <h1>Sunucunda hangi kapılar açık kaldı?</h1>
+  <p>Port Bekçisi, web sunucunda gereksiz yere açık duran portları bulup hangisinin neden riskli olduğunu söylemek için geliştiriliyor.</p>
+
+  <div class="panel" id="panel"></div>
+  <div class="note" id="note" aria-live="polite"></div>
+  <p class="legend">Bu bir örnek sunucu, gerçek tarama sonucu değil. Bir porta tıkla. Yeşil: beklenen, kırmızı: riskli, ışıksız: kapalı.</p>
+
+  <h2 id="nasil">Nasıl çalışacak?</h2>
+  <ol>
+    <li>Python ile yazılan tarayıcı, sana ait sunucunun portlarını kontrol eder.</li>
+    <li>Açık portları senin belirlediğin izin listesiyle karşılaştırır.</li>
+    <li>Fazladan açık olanları, riskini ve nasıl kapatılacağını raporlar.</li>
+  </ol>
+
+  <h2>Durum</h2>
+  <p>Proje yeni başladı. Önce site, sırada tarayıcının ilk sürümü var.</p>
+</main>
+<footer>Yalnızca sahibi olduğun veya yazılı izin aldığın sunucuları tara.</footer>
+<script>
+const R="var(--risk)",G="var(--ok)",X="transparent";
+const ports=[
+[21,R,"FTP: parolalar şifrelenmeden gider. SFTP kullan, bu portu kapat."],
+[22,G,"SSH: uzaktan yönetim. Anahtarla giriş kullan ve mümkünse IP ile sınırla."],
+[23,R,"Telnet: tüm trafik düz metindir. Kapat, yerine SSH kullan."],
+[25,X,"SMTP: e-posta iletimi. Bu örnekte kapalı."],
+[80,G,"HTTP: web trafiği. HTTPS’e yönlendirmesi beklenir."],
+[443,G,"HTTPS: şifreli web trafiği. Açık olması normal."],
+[3306,R,"MySQL: veritabanı internete açık olmamalı. Yalnızca localhost’tan dinlet."],
+[3389,X,"RDP: Windows uzak masaüstü. Bu örnekte kapalı."]];
+const panel=document.getElementById("panel"),note=document.getElementById("note");
+ports.forEach(([n,c,t])=>{
+  const b=document.createElement("button");
+  b.className="port";b.style.setProperty("--c",c);b.innerHTML="<i></i>"+n;
+  b.onclick=()=>{[...panel.children].forEach(x=>x.setAttribute("aria-pressed",x===b));note.textContent=n+". port. "+t};
+  panel.append(b);
+  if(n===3306)b.click();
+});
+</script>
+</body>
+</html>
