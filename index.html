@@ -53,6 +53,13 @@ header{align-items:center;gap:12px;position:relative;z-index:5}
 button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 @keyframes ac{from{opacity:0;transform:translateY(-6px)}}
 @media(max-width:480px){#saat{display:none}.dil{margin-left:auto}}
+label.btn{cursor:pointer;position:relative}
+label.btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+label.btn:focus-within{outline:2px solid var(--g);outline-offset:3px}
+#sonuc{margin-top:24px;overflow-wrap:anywhere}
+.bulgu{border-left:4px solid var(--g);background:#041008;padding:14px 18px;margin-top:12px}
+.bulgu.kotu{border-color:var(--r)}
+.bulgu b{color:var(--g);font-weight:600}.bulgu.kotu b{color:var(--r)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 h1{overflow-wrap:break-word}.hero>*{min-width:0}
 </style>
@@ -72,6 +79,12 @@ h1{overflow-wrap:break-word}.hero>*{min-width:0}
 <section id="tarama" class="gel">
   <h2 data-i="ornek">Örnek tarama</h2>
   <pre id="term"></pre>
+</section>
+<section class="gel">
+  <h2 data-i="rbas"></h2>
+  <p data-i="rtxt"></p>
+  <label class="btn"><span data-i="rsec"></span><input id="dosya" type="file" accept=".json,application/json"></label>
+  <div id="sonuc" aria-live="polite"></div>
 </section>
 <section class="gel">
   <h2 data-i="nasil">Nasıl çalışacak?</h2>
@@ -108,6 +121,33 @@ function ciz(t){
 }
 requestAnimationFrame(ciz);
 
+const RT={"tr": {"rbas": "Raporunu görüntüle", "rtxt": "report.json dosyanı seç. Dosya cihazından çıkmaz, yalnızca tarayıcında okunur.", "rsec": "Rapor seç", "rhata": "Bu dosya geçerli bir Port Guard raporu değil.", "racik": "açık port", "rizin": "izinli", "rbek": "izin listesinde", "rfazla": "beklenmeyen"}, "en": {"rbas": "View your report", "rtxt": "Choose your report.json. The file never leaves your device; it is read only in your browser.", "rsec": "Choose report", "rhata": "This file is not a valid Port Guard report.", "racik": "open ports", "rizin": "allowed", "rbek": "on allow list", "rfazla": "unexpected"}, "es": {"rbas": "Ver tu informe", "rtxt": "Elige tu report.json. El archivo no sale de tu dispositivo; solo se lee en tu navegador.", "rsec": "Elegir informe", "rhata": "Este archivo no es un informe válido de Port Guard.", "racik": "puertos abiertos", "rizin": "permitidos", "rbek": "en la lista permitida", "rfazla": "inesperado"}, "ru": {"rbas": "Посмотреть отчёт", "rtxt": "Выберите report.json. Файл не покидает устройство и читается только в браузере.", "rsec": "Выбрать отчёт", "rhata": "Это не корректный отчёт Port Guard.", "racik": "открытых портов", "rizin": "разрешённых", "rbek": "в списке разрешённых", "rfazla": "неожиданный"}, "fr": {"rbas": "Voir votre rapport", "rtxt": "Choisissez votre report.json. Le fichier reste sur votre appareil et n’est lu que dans votre navigateur.", "rsec": "Choisir un rapport", "rhata": "Ce fichier n’est pas un rapport Port Guard valide.", "racik": "ports ouverts", "rizin": "autorisés", "rbek": "dans la liste autorisée", "rfazla": "inattendu"}, "zh": {"rbas": "查看您的报告", "rtxt": "请选择 report.json。文件不会离开您的设备，仅在浏览器中读取。", "rsec": "选择报告", "rhata": "该文件不是有效的 Port Guard 报告。", "racik": "开放端口", "rizin": "允许", "rbek": "在允许列表中", "rfazla": "意外开放"}};
+for(const l in RT)Object.assign(T[l],RT[l]);
+let veri=null,hatali=false;
+// Dosya içeriği yalnızca textContent ile yazılır (HTML olarak çalıştırılmaz)
+function ekle(ust,etiket,yazi,sinif){const e=document.createElement(etiket);e.textContent=yazi;if(sinif)e.className=sinif;ust.append(e);return e}
+function raporCiz(){
+  const d=T[document.documentElement.lang],k=$("sonuc");k.textContent="";
+  if(hatali){ekle(k,"p",d.rhata);return}
+  if(!veri)return;
+  const f=veri.findings,izinli=f.filter(x=>x.allowed).length,l=document.documentElement.lang;
+  ekle(k,"p",`${veri.target||""}  ${veri.scanned_at||""}`);
+  ekle(k,"p",`${f.length} ${d.racik}, ${izinli} ${d.rizin}, ${f.length-izinli} ${d.rfazla}`);
+  [...f].sort((a,b)=>a.allowed-b.allowed).forEach(x=>{
+    const kutu=ekle(k,"div","","bulgu"+(x.allowed&&x.risk!=="high"?"":" kotu"));
+    ekle(kutu,"b",`${x.port} ${x.service} (${x.allowed?d.rbek:d.rfazla}, ${x.risk})`);
+    for(const m of [x.description,x.fix]){const y=m&&(m[l]||m.en);if(y)ekle(kutu,"p",y)}
+  });
+}
+$("dosya").onchange=async e=>{
+  const dosya=e.target.files[0];if(!dosya)return;
+  try{
+    const r=JSON.parse(await dosya.text());
+    if(!Array.isArray(r.findings)||!r.findings.every(x=>x&&Number.isInteger(x.port)))throw 0;
+    veri=r;hatali=false;
+  }catch(x){veri=null;hatali=true}
+  raporCiz();e.target.value="";
+};
 let metin="",basladi=false,i=0,bekle;
 function yaz(){$("term").textContent=metin.slice(0,++i);if(i<metin.length)bekle=setTimeout(yaz,28)}
 function dilSec(l){
@@ -118,7 +158,7 @@ function dilSec(l){
   $("radar").setAttribute("aria-label",d.radar);coz(d.h1);
   const satir=(e,n,ad,not)=>`[${e}] ${n} ${ad}  ${not}`;
   metin=["> "+d.tara,satir(d.acik,22,"SSH",d.bek),satir(d.acik,80,"HTTP",d.bek),satir(d.acik,443,"HTTPS",d.bek),satir(d.risk,21,"FTP",d.ftp),satir(d.risk,23,"TELNET",d.tel),satir(d.risk,3306,"MYSQL",d.sql),"> "+d.son].join("\n");
-  saat();clearTimeout(bekle);i=0;$("term").textContent="";if(az)$("term").textContent=metin;else if(basladi)yaz();
+  raporCiz();saat();clearTimeout(bekle);i=0;$("term").textContent="";if(az)$("term").textContent=metin;else if(basladi)yaz();
 }
 function menuAc(a){$("dilMenu").hidden=!a;$("dilBtn").setAttribute("aria-expanded",a)}
 $("dilBtn").onclick=()=>menuAc($("dilMenu").hidden);
