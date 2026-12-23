@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Port Bekçisi</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Unbounded:wght@500;900&family=VT323&display=swap" rel="stylesheet">
+<title>Port Guard</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Unbounded:wght@500;900&family=VT323&family=Exo+2:wght@400;600&family=Fira+Code&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#020703;--g:#35ff6b;--d:#0f5a27;--t:#b9e8c4;--r:#ff4d4d}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--t);font:18px/1.6 "Chakra Petch",sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--t);font:18px/1.6 "Chakra Petch","Exo 2","Noto Sans SC",sans-serif;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:-100% 0 0;background:linear-gradient(var(--d) 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,var(--d) 1px,transparent 1px) 0 0/46px 100%;opacity:.22;animation:akis 12s linear infinite;z-index:-1;height:200%}
 @keyframes akis{to{transform:translateY(46px)}}
 section,header,footer{max-width:1040px;margin:auto;padding:24px}
-header{display:flex;justify-content:space-between;font-family:VT323,monospace;font-size:24px;color:var(--g)}
+header{display:flex;justify-content:space-between;font-family:VT323,"Fira Code","Noto Sans SC",monospace;font-size:24px;color:var(--g)}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;min-height:80vh}
-h1{font:900 clamp(2rem,5.4vw,4rem)/1.1 Unbounded,sans-serif;color:var(--g);text-shadow:0 0 24px #35ff6b66;margin-bottom:20px}
-h2{font:500 1.7rem Unbounded,sans-serif;color:var(--g);margin-bottom:20px}
+h1{font:900 clamp(2rem,5.4vw,4rem)/1.1 Unbounded,"Noto Sans SC",sans-serif;color:var(--g);text-shadow:0 0 24px #35ff6b66;margin-bottom:20px}
+h2{font:500 1.7rem Unbounded,"Noto Sans SC",sans-serif;color:var(--g);margin-bottom:20px}
 .btn{display:inline-block;margin-top:24px;padding:12px 24px;border:2px solid var(--g);color:var(--g);text-decoration:none;font-weight:600;background:linear-gradient(var(--g),var(--g)) 0 0/0 100% no-repeat;transition:.35s}
 .btn:hover,.btn:focus-visible{background-size:100% 100%;color:var(--bg)}
 canvas{width:100%;max-width:420px;aspect-ratio:1;justify-self:center}
-.bant{overflow:hidden;border-block:1px solid var(--d);white-space:nowrap;font:28px VT323,monospace;color:var(--g);padding:8px 0}
+.bant{overflow:hidden;border-block:1px solid var(--d);white-space:nowrap;font:28px VT323,"Fira Code","Noto Sans SC",monospace;color:var(--g);padding:8px 0}
 .bant div{display:inline-block;animation:kay 22s linear infinite}
 @keyframes kay{to{transform:translateX(-50%)}}
-pre{font:22px/1.4 VT323,monospace;background:#041008;border:1px solid var(--d);padding:20px;min-height:250px;white-space:pre-wrap;color:var(--g);box-shadow:0 0 40px #35ff6b22}
+pre{font:22px/1.4 VT323,"Fira Code","Noto Sans SC",monospace;background:#041008;border:1px solid var(--d);padding:20px;min-height:300px;white-space:pre-wrap;color:var(--g);box-shadow:0 0 40px #35ff6b22}
 pre::after{content:"█";animation:yan 1s steps(1) infinite}
 @keyframes yan{50%{opacity:0}}
 ol{list-style:none}
@@ -33,42 +33,66 @@ li:hover{padding-left:20px;color:var(--g)}
 .gel.var{opacity:1;transform:none}
 footer{font-size:15px;opacity:.7;margin-top:48px}
 @media(max-width:720px){.hero{grid-template-columns:1fr}}
+header{align-items:center;gap:12px;position:relative;z-index:5}
+#saat{margin-left:auto;opacity:.7}
+.dil{position:relative;font:16px "Chakra Petch","Exo 2","Noto Sans SC",sans-serif}
+.dil button{font:inherit;color:var(--g);background:#041008;border:0;cursor:pointer;display:flex;align-items:center;gap:8px}
+#dilBtn{border:1px solid var(--d);border-radius:999px;padding:7px 14px;transition:border-color .25s,box-shadow .25s}
+#dilBtn:hover,#dilBtn[aria-expanded=true]{border-color:var(--g);box-shadow:0 0 16px #35ff6b44}
+#dilBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+#dilBtn i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+#dilBtn[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}
+#dilMenu{position:absolute;right:0;top:calc(100% + 8px);min-width:180px;background:#041008;border:1px solid var(--d);border-radius:12px;padding:6px;animation:ac .2s ease-out;box-shadow:0 12px 32px #000c}
+#dilMenu[hidden]{display:none}
+#dilMenu li{list-style:none;border:0;padding:0}
+#dilMenu li:hover{padding:0}
+#dilMenu button{width:100%;justify-content:space-between;padding:8px 12px;border-radius:7px}
+#dilMenu button:hover{background:var(--d)}
+#dilMenu button[aria-current=true]{background:var(--g);color:var(--bg)}
+#dilMenu small{opacity:.6}
+button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@keyframes ac{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:480px){#saat{display:none}.dil{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{overflow-wrap:break-word}.hero>*{min-width:0}
 </style>
+<noscript><style>.gel{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<header><span>port_bekçisi</span><span id="saat"></span></header>
+<header><span>port_guard</span><span id="saat"></span><div class="dil"><button id="dilBtn" type="button" aria-expanded="false" aria-controls="dilMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="dilAd"></span><i></i></button><ul id="dilMenu" hidden><li><button type="button" data-dil="tr" lang="tr">Türkçe<small>tr</small></button></li><li><button type="button" data-dil="en" lang="en">English<small>en</small></button></li><li><button type="button" data-dil="es" lang="es">Español<small>es</small></button></li><li><button type="button" data-dil="ru" lang="ru">Русский<small>ru</small></button></li><li><button type="button" data-dil="fr" lang="fr">Français<small>fr</small></button></li><li><button type="button" data-dil="zh" lang="zh">中文<small>zh</small></button></li></ul></div></header>
 <section class="hero">
   <div>
-    <h1 id="baslik">Açık kapı bırakma</h1>
-    <p>Web sunucunda gereksiz yere açık kalan riskli portları bulmak için geliştirilen araç.</p>
-    <a class="btn" href="#tarama">Örnek taramayı izle</a>
+    <h1 id="baslik" data-i="h1">Açık kapı bırakma</h1>
+    <p data-i="p">Web sunucunda gereksiz yere açık kalan riskli portları bulmak için geliştirilen araç.</p>
+    <a class="btn" href="#tarama" data-i="btn">Örnek taramayı izle</a>
   </div>
   <canvas id="radar" width="420" height="420" role="img" aria-label="Portları tarayan örnek radar"></canvas>
 </section>
 <div class="bant" aria-hidden="true"><div id="bant"></div></div>
 <section id="tarama" class="gel">
-  <h2>Örnek tarama</h2>
+  <h2 data-i="ornek">Örnek tarama</h2>
   <pre id="term"></pre>
 </section>
 <section class="gel">
-  <h2>Nasıl çalışacak?</h2>
+  <h2 data-i="nasil">Nasıl çalışacak?</h2>
   <ol>
-    <li>Tarayıcı, sana ait sunucunun portlarını kontrol eder.</li>
-    <li>Açık portları izin listenle karşılaştırır.</li>
-    <li>Riskli olanları ve nasıl kapatılacağını raporlar.</li>
+    <li data-i="l1">Tarayıcı, sana ait sunucunun portlarını kontrol eder.</li>
+    <li data-i="l2">Açık portları izin listenle karşılaştırır.</li>
+    <li data-i="l3">Riskli olanları ve nasıl kapatılacağını raporlar.</li>
   </ol>
 </section>
-<footer>Proje geliştirme aşamasında; ekrandaki taramalar örnektir. Yalnızca kendi sunucunu veya yazılı izin aldıklarını tara.</footer>
+<footer data-i="alt">Proje geliştirme aşamasında; ekrandaki taramalar örnektir. Yalnızca kendi sunucunu veya yazılı izin aldıklarını tara.</footer>
 <script>
 const $=id=>document.getElementById(id),az=matchMedia("(prefers-reduced-motion:reduce)").matches;
-setInterval(()=>$("saat").textContent=new Date().toLocaleTimeString("tr-TR"),1000);
+const saat=()=>$("saat").textContent=new Date().toLocaleTimeString(document.documentElement.lang);
+setInterval(saat,1000);
 $("bant").textContent="21 FTP  //  22 SSH  //  23 TELNET  //  80 HTTP  //  443 HTTPS  //  3306 MYSQL  //  3389 RDP  //  ".repeat(4);
 
-const yazi=$("baslik").textContent,h=$("baslik");let k=0;
-if(!az){const s=setInterval(()=>{h.textContent=[...yazi].map((c,i)=>i<k||c===" "?c:"01#$%&"[Math.random()*6|0]).join("");k+=.5;if(k>yazi.length){h.textContent=yazi;clearInterval(s)}},45)}
+const T={"tr": {"h1": "Açık kapı bırakma", "p": "Web sunucunda gereksiz yere açık kalan riskli portları bulmak için geliştirilen araç.", "btn": "Örnek taramayı izle", "ornek": "Örnek tarama", "nasil": "Nasıl çalışacak?", "l1": "Tarayıcı, sana ait sunucunun portlarını kontrol eder.", "l2": "Açık portları izin listenle karşılaştırır.", "l3": "Riskli olanları ve nasıl kapatılacağını raporlar.", "alt": "Proje geliştirme aşamasında; ekrandaki taramalar örnektir. Yalnızca kendi sunucunu veya yazılı izin aldıklarını tara.", "radar": "Portları tarayan örnek radar", "tara": "örnek sunucu taranıyor...", "acik": "AÇIK", "risk": "RİSK", "bek": "beklenen", "ftp": "kapat, SFTP kullan", "tel": "kapat, SSH kullan", "sql": "dışarıya kapat", "son": "3 riskli port bulundu", "dil": "Dil"}, "en": {"h1": "Leave no door open", "p": "A tool in development to find risky ports left open unnecessarily on your web server.", "btn": "Watch a sample scan", "ornek": "Sample scan", "nasil": "How will it work?", "l1": "The scanner checks the ports of a server you own.", "l2": "It compares open ports with your allow list.", "l3": "It reports the risky ones and how to close them.", "alt": "This project is in development; the scans shown are examples. Only scan your own servers or ones you have written permission for.", "radar": "Sample radar scanning ports", "tara": "scanning sample server...", "acik": "OPEN", "risk": "RISK", "bek": "expected", "ftp": "close it, use SFTP", "tel": "close it, use SSH", "sql": "block outside access", "son": "3 risky ports found", "dil": "Language"}, "es": {"h1": "No dejes puertas abiertas", "p": "Herramienta en desarrollo para encontrar puertos de riesgo abiertos sin necesidad en tu servidor web.", "btn": "Ver un análisis de ejemplo", "ornek": "Análisis de ejemplo", "nasil": "¿Cómo funcionará?", "l1": "El escáner revisa los puertos de un servidor tuyo.", "l2": "Compara los puertos abiertos con tu lista permitida.", "l3": "Informa cuáles son peligrosos y cómo cerrarlos.", "alt": "El proyecto está en desarrollo; los análisis mostrados son ejemplos. Analiza solo tus servidores o aquellos con permiso escrito.", "radar": "Radar de ejemplo que analiza puertos", "tara": "analizando servidor de ejemplo...", "acik": "ABIERTO", "risk": "RIESGO", "bek": "esperado", "ftp": "ciérralo, usa SFTP", "tel": "ciérralo, usa SSH", "sql": "bloquea el acceso externo", "son": "3 puertos de riesgo detectados", "dil": "Idioma"}, "ru": {"h1": "Не оставляйте двери открытыми", "p": "Разрабатываемый инструмент для поиска опасных портов, без нужды открытых на вашем веб-сервере.", "btn": "Смотреть пример проверки", "ornek": "Пример проверки", "nasil": "Как это будет работать?", "l1": "Сканер проверяет порты вашего сервера.", "l2": "Сравнивает открытые порты с вашим списком разрешённых.", "l3": "Сообщает об опасных портах и о том, как их закрыть.", "alt": "Проект в разработке; показанные проверки — примеры. Сканируйте только свои серверы или те, на которые есть письменное разрешение.", "radar": "Пример радара, проверяющего порты", "tara": "проверка тестового сервера...", "acik": "ОТКРЫТ", "risk": "РИСК", "bek": "ожидаемо", "ftp": "закрыть, нужен SFTP", "tel": "закрыть, нужен SSH", "sql": "закрыть извне", "son": "найдено опасных портов: 3", "dil": "Язык"}, "fr": {"h1": "Ne laissez aucune porte ouverte", "p": "Un outil en développement pour repérer les ports à risque ouverts inutilement sur votre serveur web.", "btn": "Voir un exemple d’analyse", "ornek": "Exemple d’analyse", "nasil": "Comment ça marchera ?", "l1": "Le scanner vérifie les ports d’un serveur qui vous appartient.", "l2": "Il compare les ports ouverts à votre liste autorisée.", "l3": "Il signale les ports à risque et comment les fermer.", "alt": "Projet en développement ; les analyses affichées sont des exemples. N’analysez que vos serveurs ou ceux pour lesquels vous avez une autorisation écrite.", "radar": "Radar d’exemple analysant des ports", "tara": "analyse du serveur d’exemple...", "acik": "OUVERT", "risk": "RISQUE", "bek": "attendu", "ftp": "fermer, utiliser SFTP", "tel": "fermer, utiliser SSH", "sql": "bloquer l’accès externe", "son": "3 ports à risque détectés", "dil": "Langue"}, "zh": {"h1": "别让大门敞开", "p": "一款正在开发的工具，用于查找网页服务器上不必要开放的高风险端口。", "btn": "观看扫描示例", "ornek": "扫描示例", "nasil": "它将如何工作？", "l1": "扫描器检查您自己服务器的端口。", "l2": "将开放端口与您的允许列表进行比较。", "l3": "报告高风险端口及关闭方法。", "alt": "项目正在开发中，页面上的扫描仅为示例。只扫描您自己的服务器或已获书面授权的服务器。", "radar": "扫描端口的示例雷达", "tara": "正在扫描示例服务器...", "acik": "开放", "risk": "风险", "bek": "正常", "ftp": "请关闭，改用 SFTP", "tel": "请关闭，改用 SSH", "sql": "禁止外部访问", "son": "发现 3 个高风险端口", "dil": "语言"}};
+let sayac;
+function coz(yazi){const h=$("baslik");clearInterval(sayac);h.textContent=yazi;if(az)return;let k=0;sayac=setInterval(()=>{h.textContent=[...yazi].map((c,i)=>i<k||c===" "?c:"01#$%&"[Math.random()*6|0]).join("");k+=.5;if(k>yazi.length){h.textContent=yazi;clearInterval(sayac)}},45)}
 
-const x=$("radar").getContext("2d"),P=[[21,.7,.8,1],[22,2,.45],[80,3.3,.7],[443,4.2,.35],[3306,5.3,.75,1],[23,1.4,.65,1]];
+const x=$("radar").getContext("2d"),olcek=Math.min(devicePixelRatio||1,2);$("radar").width=$("radar").height=420*olcek;x.scale(olcek,olcek);const _=0,P=[[21,.7,.8,1],[22,2,.45],[80,3.3,.7],[443,4.2,.35],[3306,5.3,.75,1],[23,1.4,.65,1]];
 function ciz(t){
   const a=az?0:(t/900)%(Math.PI*2);
   x.clearRect(0,0,420,420);x.save();x.translate(210,210);
@@ -84,10 +108,38 @@ function ciz(t){
 }
 requestAnimationFrame(ciz);
 
-const metin="> örnek sunucu taranıyor...\n[AÇIK]   22   SSH     beklenen\n[AÇIK]   80   HTTP    beklenen\n[AÇIK]   443  HTTPS   beklenen\n[RİSK]   21   FTP     kapat, SFTP kullan\n[RİSK]   23   TELNET  kapat, SSH kullan\n[RİSK]   3306 MYSQL   dışarıya kapat\n> 3 riskli port bulundu";
-let basladi=false,i=0;
-function yaz(){$("term").textContent=metin.slice(0,++i);if(i<metin.length)setTimeout(yaz,28)}
-const g=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("var");if(e.target.id==="tarama"&&!basladi){basladi=true;yaz()}}),{threshold:.15});
+let metin="",basladi=false,i=0,bekle;
+function yaz(){$("term").textContent=metin.slice(0,++i);if(i<metin.length)bekle=setTimeout(yaz,28)}
+function dilSec(l){
+  if(!T[l])l="en";const d=T[l];
+  document.documentElement.lang=l;document.querySelectorAll("[data-dil]").forEach(b=>{b.setAttribute("aria-current",b.dataset.dil===l);if(b.dataset.dil===l)$("dilAd").textContent=b.firstChild.textContent});
+  $("dilBtn").setAttribute("aria-label",d.dil+": "+$("dilAd").textContent);
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=d[e.dataset.i]);
+  $("radar").setAttribute("aria-label",d.radar);coz(d.h1);
+  const satir=(e,n,ad,not)=>`[${e}] ${n} ${ad}  ${not}`;
+  metin=["> "+d.tara,satir(d.acik,22,"SSH",d.bek),satir(d.acik,80,"HTTP",d.bek),satir(d.acik,443,"HTTPS",d.bek),satir(d.risk,21,"FTP",d.ftp),satir(d.risk,23,"TELNET",d.tel),satir(d.risk,3306,"MYSQL",d.sql),"> "+d.son].join("\n");
+  saat();clearTimeout(bekle);i=0;$("term").textContent="";if(az)$("term").textContent=metin;else if(basladi)yaz();
+}
+function menuAc(a){$("dilMenu").hidden=!a;$("dilBtn").setAttribute("aria-expanded",a)}
+$("dilBtn").onclick=()=>menuAc($("dilMenu").hidden);
+document.querySelectorAll("[data-dil]").forEach(b=>b.onclick=()=>{dilSec(b.dataset.dil);menuAc(false);$("dilBtn").focus();try{localStorage.setItem("dil-secim",b.dataset.dil)}catch(x){}});
+document.addEventListener("click",e=>{if(!e.target.closest(".dil"))menuAc(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menuAc(false)});
+let kayitli;try{kayitli=localStorage.getItem("dil-secim")}catch(e){}
+// Konum tahmini: saat dilimi (izin istemez, dışarıya veri göndermez)
+function konumDili(z){
+  const bul=r=>r.test(z);
+  if(bul(/^(Europe\/Istanbul|Asia\/Istanbul|Turkey)$/))return "tr";
+  if(bul(/^Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk)$|^Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Vladivostok|Magadan|Sakhalin|Kamchatka|Anadyr)$/))return "ru";
+  if(bul(/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Hong_Kong|Macau|Taipei)$/))return "zh";
+  if(bul(/^Europe\/(Paris|Monaco)$/))return "fr";
+  if(bul(/^(Europe\/Madrid|Atlantic\/Canary|America\/(Mexico_City|Monterrey|Tijuana|Cancun|Bogota|Lima|Santiago|Caracas|Havana|Guatemala|Panama|Montevideo|Asuncion|La_Paz|Guayaquil|Santo_Domingo|Costa_Rica|El_Salvador|Managua|Tegucigalpa|Buenos_Aires|Cordoba|Argentina\/.+))$/))return "es";
+  if(bul(/^(Europe\/(London|Dublin)|America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage)|Pacific\/(Honolulu|Auckland)|Australia\/.+)$/))return "en";
+}
+let dilim="";try{dilim=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+const tarayici=navigator.language.slice(0,2);
+dilSec(kayitli||konumDili(dilim)||(T[tarayici]?tarayici:"en"));
+const g=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("var");if(e.target.id==="tarama"&&!basladi){basladi=true;if(!az)yaz()}}),{threshold:.15});
 document.querySelectorAll(".gel").forEach(e=>g.observe(e));
 </script>
 </body>
