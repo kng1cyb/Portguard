@@ -1,0 +1,662 @@
+{
+  "20": {
+    "service": "FTP Data",
+    "risk": "high",
+    "description": {
+      "tr": "FTP veri aktarımı şifrelenmeden gerçekleşebilir.",
+      "en": "FTP data transfer may be unencrypted.",
+      "es": "La transferencia FTP puede no estar cifrada.",
+      "ru": "Передача данных FTP может быть незашифрованной.",
+      "fr": "Le transfert FTP peut être non chiffré.",
+      "zh": "FTP 数据传输可能未加密。"
+    },
+    "fix": {
+      "tr": "Linux: FTP hizmetini durdurun ve TCP 20'yi engelleyin. Windows: FTP hizmetini durdurun ve güvenlik duvarında TCP 20'yi engelleyin.",
+      "en": "Linux: Stop FTP and block TCP 20. Windows: Stop FTP and block TCP 20 in Firewall.",
+      "es": "Linux: Detenga FTP y bloquee TCP 20. Windows: Detenga FTP y bloquee TCP 20 en el firewall.",
+      "ru": "Linux: Остановите FTP и заблокируйте TCP 20. Windows: Остановите FTP и заблокируйте TCP 20 в брандмауэре.",
+      "fr": "Linux : arrêtez FTP et bloquez TCP 20. Windows : arrêtez FTP et bloquez TCP 20 dans le pare-feu.",
+      "zh": "Linux：停止 FTP 并阻止 TCP 20。Windows：停止 FTP 并在防火墙中阻止 TCP 20。"
+    }
+  },
+  "21": {
+    "service": "FTP",
+    "risk": "high",
+    "description": {
+      "tr": "FTP kimlik bilgilerini ve dosyaları şifrelemeden aktarabilir.",
+      "en": "FTP may transmit credentials and files without encryption.",
+      "es": "FTP puede transmitir credenciales y archivos sin cifrar.",
+      "ru": "FTP может передавать учетные данные и файлы без шифрования.",
+      "fr": "FTP peut transmettre identifiants et fichiers sans chiffrement.",
+      "zh": "FTP 可能以未加密方式传输凭据和文件。"
+    },
+    "fix": {
+      "tr": "Linux: FTP'yi durdurun ve TCP 21'i engelleyin; gerekiyorsa SFTP kullanın. Windows: FTP hizmetini kapatın ve TCP 21'i engelleyin.",
+      "en": "Linux: Stop FTP and block TCP 21; use SFTP if needed. Windows: Disable FTP and block TCP 21.",
+      "es": "Linux: Detenga FTP y bloquee TCP 21; use SFTP si es necesario. Windows: Desactive FTP y bloquee TCP 21.",
+      "ru": "Linux: Остановите FTP и заблокируйте TCP 21; при необходимости используйте SFTP. Windows: отключите FTP и заблокируйте TCP 21.",
+      "fr": "Linux : arrêtez FTP et bloquez TCP 21 ; utilisez SFTP si nécessaire. Windows : désactivez FTP et bloquez TCP 21.",
+      "zh": "Linux：停止 FTP 并阻止 TCP 21；必要时使用 SFTP。Windows：禁用 FTP 并阻止 TCP 21。"
+    }
+  },
+  "22": {
+    "service": "SSH",
+    "risk": "medium",
+    "description": {
+      "tr": "SSH uzaktan yönetim sağlar; zayıf parola veya hatalı yapılandırma yetkisiz erişime yol açabilir.",
+      "en": "SSH enables remote administration; weak passwords or misconfiguration may allow unauthorized access.",
+      "es": "SSH permite administración remota; contraseñas débiles o errores de configuración pueden permitir accesos no autorizados.",
+      "ru": "SSH обеспечивает удаленное управление; слабые пароли или ошибки настройки могут привести к несанкционированному доступу.",
+      "fr": "SSH permet l'administration distante ; des mots de passe faibles ou une mauvaise configuration peuvent permettre un accès non autorisé.",
+      "zh": "SSH 提供远程管理；弱密码或错误配置可能导致未经授权的访问。"
+    },
+    "fix": {
+      "tr": "Linux: Gerekmiyorsa SSH hizmetini durdurun ve TCP 22'yi engelleyin. Windows: OpenSSH Server'ı kapatın ve TCP 22'yi engelleyin.",
+      "en": "Linux: Stop SSH if unused and block TCP 22. Windows: Disable OpenSSH Server and block TCP 22.",
+      "es": "Linux: Detenga SSH si no se utiliza y bloquee TCP 22. Windows: Desactive OpenSSH Server y bloquee TCP 22.",
+      "ru": "Linux: Остановите SSH, если он не нужен, и заблокируйте TCP 22. Windows: отключите OpenSSH Server и заблокируйте TCP 22.",
+      "fr": "Linux : arrêtez SSH s'il est inutile et bloquez TCP 22. Windows : désactivez OpenSSH Server et bloquez TCP 22.",
+      "zh": "Linux：不需要时停止 SSH 并阻止 TCP 22。Windows：禁用 OpenSSH Server 并阻止 TCP 22。"
+    }
+  },
+  "23": {
+    "service": "Telnet",
+    "risk": "high",
+    "description": {
+      "tr": "Telnet bağlantıları şifrelenmez; kullanıcı bilgileri ağ üzerinden okunabilir.",
+      "en": "Telnet connections are unencrypted; credentials may be readable on the network.",
+      "es": "Las conexiones Telnet no están cifradas; las credenciales pueden leerse en la red.",
+      "ru": "Соединения Telnet не зашифрованы; учетные данные могут быть прочитаны в сети.",
+      "fr": "Les connexions Telnet ne sont pas chiffrées ; les identifiants peuvent être lus sur le réseau.",
+      "zh": "Telnet 连接未加密，凭据可能在网络中被读取。"
+    },
+    "fix": {
+      "tr": "Linux: Telnet hizmetini kaldırın veya durdurun, TCP 23'ü engelleyin. Windows: Telnet Server özelliğini kaldırın ve TCP 23'ü engelleyin.",
+      "en": "Linux: Remove or stop Telnet and block TCP 23. Windows: Remove Telnet Server and block TCP 23.",
+      "es": "Linux: Elimine o detenga Telnet y bloquee TCP 23. Windows: Elimine Telnet Server y bloquee TCP 23.",
+      "ru": "Linux: удалите или остановите Telnet и заблокируйте TCP 23. Windows: удалите Telnet Server и заблокируйте TCP 23.",
+      "fr": "Linux : supprimez ou arrêtez Telnet et bloquez TCP 23. Windows : supprimez Telnet Server et bloquez TCP 23.",
+      "zh": "Linux：移除或停止 Telnet 并阻止 TCP 23。Windows：移除 Telnet Server 并阻止 TCP 23。"
+    }
+  },
+  "25": {
+    "service": "SMTP",
+    "risk": "medium",
+    "description": {
+      "tr": "SMTP yanlış yapılandırılırsa açık posta aktarımı veya kötüye kullanım riski oluşturabilir.",
+      "en": "A misconfigured SMTP service may permit open relaying or abuse.",
+      "es": "Un SMTP mal configurado peut permettre un relais ouvert ou des abus.",
+      "ru": "Неправильная настройка SMTP может допустить открытый ретранслятор или злоупотребления.",
+      "fr": "Un SMTP mal configuré peut autoriser un relais ouvert ou des abus.",
+      "zh": "配置错误的 SMTP 可能允许开放中继或被滥用。"
+    },
+    "fix": {
+      "tr": "Linux: Posta sunucusu gerekmiyorsa durdurun ve TCP 25'i engelleyin. Windows: SMTP hizmetini kapatın veya erişimi sınırlandırın.",
+      "en": "Linux: Stop the mail server if unused and block TCP 25. Windows: Disable SMTP or restrict access.",
+      "es": "Linux: Detenga el servidor de correo si no se usa y bloquee TCP 25. Windows: Desactive SMTP o restrinja el acceso.",
+      "ru": "Linux: остановите почтовый сервер, если он не нужен, и заблокируйте TCP 25. Windows: отключите SMTP или ограничьте доступ.",
+      "fr": "Linux : arrêtez le serveur de messagerie s'il est inutile et bloquez TCP 25. Windows : désactivez SMTP ou limitez l'accès.",
+      "zh": "Linux：不需要时停止邮件服务器并阻止 TCP 25。Windows：禁用 SMTP 或限制访问。"
+    }
+  },
+  "53": {
+    "service": "DNS",
+    "risk": "medium",
+    "description": {
+      "tr": "DNS sunucusunun yanlış yapılandırılması bilgi sızıntısına veya kötüye kullanıma yol açabilir.",
+      "en": "A misconfigured DNS server may leak information or be abused.",
+      "es": "Un DNS mal configuré peut divulguer des informations ou être détourné.",
+      "ru": "Неправильная настройка DNS может привести к утечке информации или злоупотреблениям.",
+      "fr": "Un DNS mal configuré peut divulguer des informations ou être détourné.",
+      "zh": "配置错误的 DNS 服务器可能泄露信息或被滥用。"
+    },
+    "fix": {
+      "tr": "Linux: DNS hizmeti gerekmiyorsa durdurun ve TCP 53'ü engelleyin; UDP 53'ü de değerlendirin. Windows: DNS Server'ı kapatın veya erişimi sınırlandırın.",
+      "en": "Linux: Stop DNS if unused and block TCP 53; assess UDP 53 too. Windows: Disable DNS Server or restrict access.",
+      "es": "Linux: Detenga DNS si no se usa y bloquee TCP 53; revise también UDP 53. Windows: Desactive DNS Server o restrinja el acceso.",
+      "ru": "Linux: остановите DNS, если он не нужен, и заблокируйте TCP 53; проверьте также UDP 53. Windows: отключите DNS Server или ограничьте доступ.",
+      "fr": "Linux : arrêtez DNS s'il est inutile et bloquez TCP 53 ; examinez aussi UDP 53. Windows : désactivez DNS Server ou limitez l'accès.",
+      "zh": "Linux：不需要时停止 DNS 并阻止 TCP 53；同时检查 UDP 53。Windows：禁用 DNS Server 或限制访问。"
+    }
+  },
+  "69": {
+    "service": "TFTP",
+    "risk": "high",
+    "description": {
+      "tr": "TFTP varsayılan olarak kimlik doğrulama ve şifreleme sağlamaz; dosyalar açığa çıkabilir.",
+      "en": "TFTP does not provide authentication or encryption by default; files may be exposed.",
+      "es": "TFTP no ofrece autenticación ni cifrado de forma predeterminada; los archivos pueden quedar expuestos.",
+      "ru": "TFTP по умолчанию не обеспечивает аутентификацию и шифрование; файлы могут быть раскрыты.",
+      "fr": "TFTP ne fournit pas d'authentification ni de chiffrement par défaut ; des fichiers peuvent être exposés.",
+      "zh": "TFTP 默认不提供身份验证或加密，文件可能暴露。"
+    },
+    "fix": {
+      "tr": "Linux: TFTP hizmetini durdurun ve UDP 69'u engelleyin. Windows: TFTP hizmetini kapatın ve UDP 69'u engelleyin.",
+      "en": "Linux: Stop TFTP and block UDP 69. Windows: Disable TFTP and block UDP 69.",
+      "es": "Linux: Detenga TFTP y bloquee UDP 69. Windows: Desactive TFTP y bloquee UDP 69.",
+      "ru": "Linux: остановите TFTP и заблокируйте UDP 69. Windows: отключите TFTP и заблокируйте UDP 69.",
+      "fr": "Linux : arrêtez TFTP et bloquez UDP 69. Windows : désactivez TFTP et bloquez UDP 69.",
+      "zh": "Linux：停止 TFTP 并阻止 UDP 69。Windows：禁用 TFTP 并阻止 UDP 69。"
+    }
+  },
+  "80": {
+    "service": "HTTP",
+    "risk": "low",
+    "description": {
+      "tr": "HTTP trafiği şifrelemez; hassas veriler HTTPS olmadan açığa çıkabilir.",
+      "en": "HTTP does not encrypt traffic; sensitive data may be exposed without HTTPS.",
+      "es": "HTTP no cifra el tráfico; los datos sensibles pueden quedar expuestos sin HTTPS.",
+      "ru": "HTTP не шифрует трафик; без HTTPS конфиденциальные данные могут быть раскрыты.",
+      "fr": "HTTP ne chiffre pas le trafic ; sans HTTPS, des données sensibles peuvent être exposées.",
+      "zh": "HTTP 不加密流量；未使用 HTTPS 时敏感数据可能暴露。"
+    },
+    "fix": {
+      "tr": "Linux: Web sunucusu gerekmiyorsa durdurun; gerekiyorsa HTTPS'e yönlendirin. Windows: IIS'i kapatın veya TCP 80 erişimini sınırlandırın.",
+      "en": "Linux: Stop the web server if unused; otherwise redirect to HTTPS. Windows: Disable IIS or restrict TCP 80.",
+      "es": "Linux: Detenga el servidor web si no se usa; de lo contrario, redirija a HTTPS. Windows: Desactive IIS o restrinja TCP 80.",
+      "ru": "Linux: остановите веб-сервер, если он не нужен; иначе перенаправьте на HTTPS. Windows: отключите IIS или ограничьте TCP 80.",
+      "fr": "Linux : arrêtez le serveur web s'il est inutile ; sinon redirigez vers HTTPS. Windows : désactivez IIS ou limitez TCP 80.",
+      "zh": "Linux：不需要时停止 Web 服务器，否则重定向到 HTTPS。Windows：禁用 IIS 或限制 TCP 80。"
+    }
+  },
+  "110": {
+    "service": "POP3",
+    "risk": "high",
+    "description": {
+      "tr": "Standart POP3 bağlantısı e-posta ve kimlik bilgilerini şifrelemeden aktarabilir.",
+      "en": "Standard POP3 may transmit email and credentials without encryption.",
+      "es": "POP3 estándar puede transmitir correos y credenciales sin cifrar.",
+      "ru": "Стандартный POP3 может передавать почту и учетные данные без шифрования.",
+      "fr": "POP3 standard peut transmettre e-mails et identifiants sans chiffrement.",
+      "zh": "标准 POP3 可能以未加密方式传输邮件和凭据。"
+    },
+    "fix": {
+      "tr": "Linux: POP3 hizmetini durdurun ve TCP 110'u engelleyin; gerekiyorsa POP3S kullanın. Windows: ilgili posta hizmetini kapatın.",
+      "en": "Linux: Stop POP3 and block TCP 110; use POP3S if required. Windows: Disable the related mail service.",
+      "es": "Linux: Detenga POP3 y bloquee TCP 110; use POP3S si es necesario. Windows: Desactive el servicio de correo.",
+      "ru": "Linux: остановите POP3 и заблокируйте TCP 110; при необходимости используйте POP3S. Windows: отключите почтовую службу.",
+      "fr": "Linux : arrêtez POP3 et bloquez TCP 110 ; utilisez POP3S si nécessaire. Windows : désactivez le service de messagerie.",
+      "zh": "Linux：停止 POP3 并阻止 TCP 110；必要时使用 POP3S。Windows：禁用相关邮件服务。"
+    }
+  },
+  "111": {
+    "service": "RPCbind",
+    "risk": "high",
+    "description": {
+      "tr": "RPCbind hizmet keşfi sağlar; dışarıya açık olması dahili servis bilgilerini açığa çıkarabilir.",
+      "en": "RPCbind provides service discovery; exposure may reveal internal service information.",
+      "es": "RPCbind permite descubrir servicios; su exposición puede revelar información interna.",
+      "ru": "RPCbind обнаруживает службы; открытый доступ может раскрыть сведения о внутренних службах.",
+      "fr": "RPCbind permet la découverte des services ; son exposition peut révéler des informations internes.",
+      "zh": "RPCbind 提供服务发现；暴露可能泄露内部服务信息。"
+    },
+    "fix": {
+      "tr": "Linux: Gerekmiyorsa rpcbind'i durdurun ve TCP 111'i engelleyin. Windows: RPC erişimini güvenilir ağlarla sınırlandırın.",
+      "en": "Linux: Stop rpcbind if unused and block TCP 111. Windows: Restrict RPC access to trusted networks.",
+      "es": "Linux: Detenga rpcbind si no se usa y bloquee TCP 111. Windows: Restrinja RPC a redes confiables.",
+      "ru": "Linux: остановите rpcbind, если он не нужен, и заблокируйте TCP 111. Windows: ограничьте RPC доверенными сетями.",
+      "fr": "Linux : arrêtez rpcbind s'il est inutile et bloquez TCP 111. Windows : limitez RPC aux réseaux de confiance.",
+      "zh": "Linux：不需要时停止 rpcbind 并阻止 TCP 111。Windows：将 RPC 限制在可信网络。"
+    }
+  },
+  "123": {
+    "service": "NTP",
+    "risk": "medium",
+    "description": {
+      "tr": "NTP yanlış yapılandırılırsa sunucu kötüye kullanılabilir veya gereksiz yere dışarıya hizmet verebilir.",
+      "en": "A misconfigured NTP server may be abused or unnecessarily exposed.",
+      "es": "Un servidor NTP mal configurado puede ser abusado o quedar expuesto innecesariamente.",
+      "ru": "Неправильно настроенный NTP-сервер может быть использован или излишне открыт.",
+      "fr": "Un serveur NTP mal configuré peut être détourné ou exposé inutilement.",
+      "zh": "配置错误的 NTP 服务器可能被滥用或不必要地暴露。"
+    },
+    "fix": {
+      "tr": "Linux: NTP gerekmiyorsa hizmeti durdurun ve UDP 123'ü sınırlandırın. Windows: Zaman hizmetinin dış erişimini güvenlik duvarıyla kısıtlayın.",
+      "en": "Linux: Stop NTP if unused and restrict UDP 123. Windows: Restrict external time-service access with Firewall.",
+      "es": "Linux: Detenga NTP si no se usa y restrinja UDP 123. Windows: Restrinja el acceso externo al servicio horario.",
+      "ru": "Linux: остановите NTP, если он не нужен, и ограничьте UDP 123. Windows: ограничьте внешний доступ к службе времени.",
+      "fr": "Linux : arrêtez NTP s'il est inutile et limitez UDP 123. Windows : limitez l'accès externe au service de temps.",
+      "zh": "Linux：不需要时停止 NTP 并限制 UDP 123。Windows：通过防火墙限制时间服务的外部访问。"
+    }
+  },
+  "135": {
+    "service": "MS RPC",
+    "risk": "high",
+    "description": {
+      "tr": "Microsoft RPC uzaktan servis iletişimi sağlar; internetten erişim sistem keşfi riskini artırır.",
+      "en": "Microsoft RPC enables remote service communication; Internet exposure increases reconnaissance risk.",
+      "es": "Microsoft RPC permite comunicación remota; la exposición a Internet aumenta el riesgo de reconocimiento.",
+      "ru": "Microsoft RPC обеспечивает удаленное взаимодействие; доступ из интернета повышает риск разведки.",
+      "fr": "Microsoft RPC permet la communication distante ; l'exposition Internet augmente le risque de reconnaissance.",
+      "zh": "Microsoft RPC 支持远程服务通信；暴露于互联网会增加信息收集风险。"
+    },
+    "fix": {
+      "tr": "Linux: İlgili RPC servislerini gerekli ağlarla sınırlayın. Windows: TCP 135'i Windows Güvenlik Duvarı ile güvenilir ağlara sınırlayın.",
+      "en": "Linux: Restrict RPC services to required networks. Windows: Limit TCP 135 to trusted networks with Firewall.",
+      "es": "Linux: Limite RPC a las redes necesarias. Windows: Limite TCP 135 a redes confiables mediante el firewall.",
+      "ru": "Linux: ограничьте RPC необходимыми сетями. Windows: ограничьте TCP 135 доверенными сетями через брандмауэр.",
+      "fr": "Linux : limitez RPC aux réseaux nécessaires. Windows : limitez TCP 135 aux réseaux de confiance avec le pare-feu.",
+      "zh": "Linux：将 RPC 限制在必要网络内。Windows：通过防火墙将 TCP 135 限制为可信网络。"
+    }
+  },
+  "139": {
+    "service": "NetBIOS",
+    "risk": "high",
+    "description": {
+      "tr": "NetBIOS paylaşım ve ad hizmetleri sunar; açık olması ağ bilgilerini veya paylaşımları açığa çıkarabilir.",
+      "en": "NetBIOS provides sharing and naming services; exposure may reveal network information or shares.",
+      "es": "NetBIOS ofrece servicios de nombres y uso compartido; su exposición puede revelar información o recursos.",
+      "ru": "NetBIOS предоставляет службы имен и общего доступа; открытый порт может раскрыть сведения и ресурсы.",
+      "fr": "NetBIOS fournit des services de nommage et de partage ; son exposition peut révéler des informations ou partages.",
+      "zh": "NetBIOS 提供命名和共享服务；暴露可能泄露网络信息或共享资源。"
+    },
+    "fix": {
+      "tr": "Linux: Samba/NetBIOS gerekmiyorsa durdurun ve TCP 139'u engelleyin. Windows: NetBIOS over TCP/IP'yi kapatın veya erişimi sınırlayın.",
+      "en": "Linux: Stop Samba/NetBIOS if unused and block TCP 139. Windows: Disable NetBIOS over TCP/IP or restrict access.",
+      "es": "Linux: Detenga Samba/NetBIOS si no se usa y bloquee TCP 139. Windows: Desactive NetBIOS sobre TCP/IP o restrinja el acceso.",
+      "ru": "Linux: остановите Samba/NetBIOS, если не нужны, и заблокируйте TCP 139. Windows: отключите NetBIOS over TCP/IP или ограничьте доступ.",
+      "fr": "Linux : arrêtez Samba/NetBIOS s'ils sont inutiles et bloquez TCP 139. Windows : désactivez NetBIOS over TCP/IP ou limitez l'accès.",
+      "zh": "Linux：不需要时停止 Samba/NetBIOS 并阻止 TCP 139。Windows：禁用 NetBIOS over TCP/IP 或限制访问。"
+    }
+  },
+  "143": {
+    "service": "IMAP",
+    "risk": "medium",
+    "description": {
+      "tr": "Şifrelenmemiş IMAP bağlantıları e-posta ve kimlik bilgilerini açığa çıkarabilir.",
+      "en": "Unencrypted IMAP connections may expose email and credentials.",
+      "es": "Las conexiones IMAP sin cifrar pueden exponer correos y credenciales.",
+      "ru": "Незашифрованные соединения IMAP могут раскрыть почту и учетные данные.",
+      "fr": "Les connexions IMAP non chiffrées peuvent exposer e-mails et identifiants.",
+      "zh": "未加密的 IMAP 连接可能泄露邮件和凭据。"
+    },
+    "fix": {
+      "tr": "Linux: IMAP gerekmiyorsa durdurun ve TCP 143'ü engelleyin; IMAPS tercih edin. Windows: posta hizmetini kapatın veya sınırlandırın.",
+      "en": "Linux: Stop IMAP and block TCP 143 if unused; prefer IMAPS. Windows: Disable or restrict the mail service.",
+      "es": "Linux: Detenga IMAP y bloquee TCP 143 si no se usa; prefiera IMAPS. Windows: Desactive o restrinja el servicio.",
+      "ru": "Linux: остановите IMAP и заблокируйте TCP 143, если он не нужен; предпочтителен IMAPS. Windows: отключите или ограничьте почтовую службу.",
+      "fr": "Linux : arrêtez IMAP et bloquez TCP 143 s'il est inutile ; préférez IMAPS. Windows : désactivez ou limitez le service.",
+      "zh": "Linux：不需要时停止 IMAP 并阻止 TCP 143；优先使用 IMAPS。Windows：禁用或限制邮件服务。"
+    }
+  },
+  "161": {
+    "service": "SNMP",
+    "risk": "high",
+    "description": {
+      "tr": "SNMP zayıf community değerleri veya yanlış izinlerle cihaz bilgilerini açığa çıkarabilir.",
+      "en": "SNMP may expose device information through weak community strings or poor access controls.",
+      "es": "SNMP puede exponer información mediante cadenas de comunidad débiles o controles deficientes.",
+      "ru": "SNMP может раскрыть сведения об устройствах из-за слабых community string или плохих ограничений.",
+      "fr": "SNMP peut exposer des informations via des chaînes faibles ou des contrôles insuffisants.",
+      "zh": "SNMP 可能因弱社区字符串或访问控制不当而泄露设备信息。"
+    },
+    "fix": {
+      "tr": "Linux: SNMP gerekmiyorsa durdurun ve UDP 161'i engelleyin. Windows: SNMP özelliğini kaldırın veya erişimi güvenilir IP'lerle sınırlayın.",
+      "en": "Linux: Stop SNMP if unused and block UDP 161. Windows: Remove SNMP or restrict access to trusted IPs.",
+      "es": "Linux: Detenga SNMP si no se usa y bloquee UDP 161. Windows: Elimine SNMP o limite el acceso a IP confiables.",
+      "ru": "Linux: остановите SNMP, если он не нужен, и заблокируйте UDP 161. Windows: удалите SNMP или ограничьте доступ доверенными IP.",
+      "fr": "Linux : arrêtez SNMP s'il est inutile et bloquez UDP 161. Windows : supprimez SNMP ou limitez l'accès aux IP de confiance.",
+      "zh": "Linux：不需要时停止 SNMP 并阻止 UDP 161。Windows：移除 SNMP 或限制为可信 IP。"
+    }
+  },
+  "389": {
+    "service": "LDAP",
+    "risk": "high",
+    "description": {
+      "tr": "LDAP erişimi dizin verilerini sunar; şifrelenmemiş bağlantılar hassas bilgileri açığa çıkarabilir.",
+      "en": "LDAP exposes directory data; unencrypted connections may reveal sensitive information.",
+      "es": "LDAP expone datos de directorio; las conexiones sin cifrar pueden revelar información sensible.",
+      "ru": "LDAP предоставляет данные каталога; незашифрованные соединения могут раскрыть конфиденциальную информацию.",
+      "fr": "LDAP expose les données d'annuaire ; les connexions non chiffrées peuvent révéler des informations sensibles.",
+      "zh": "LDAP 提供目录数据；未加密连接可能泄露敏感信息。"
+    },
+    "fix": {
+      "tr": "Linux: LDAP gerekmiyorsa durdurun ve TCP 389'u engelleyin. Windows: LDAP erişimini güvenilir ağlarla sınırlayın ve LDAPS kullanın.",
+      "en": "Linux: Stop LDAP if unused and block TCP 389. Windows: Restrict LDAP to trusted networks and use LDAPS.",
+      "es": "Linux: Detenga LDAP si no se usa y bloquee TCP 389. Windows: Restrinja LDAP a redes confiables y use LDAPS.",
+      "ru": "Linux: остановите LDAP, если он не нужен, и заблокируйте TCP 389. Windows: ограничьте LDAP доверенными сетями и используйте LDAPS.",
+      "fr": "Linux : arrêtez LDAP s'il est inutile et bloquez TCP 389. Windows : limitez LDAP aux réseaux de confiance et utilisez LDAPS.",
+      "zh": "Linux：不需要时停止 LDAP 并阻止 TCP 389。Windows：将 LDAP 限制在可信网络并使用 LDAPS。"
+    }
+  },
+  "443": {
+    "service": "HTTPS",
+    "risk": "low",
+    "description": {
+      "tr": "HTTPS şifreli web iletişimi sağlar; eski yazılım veya zayıf TLS ayarları yine risk oluşturabilir.",
+      "en": "HTTPS encrypts web traffic; outdated software or weak TLS settings may still be risky.",
+      "es": "HTTPS cifra el tráfico web; software obsoleto o TLS débil aún puede ser riesgoso.",
+      "ru": "HTTPS шифрует веб-трафик; устаревшее ПО или слабые настройки TLS все еще опасны.",
+      "fr": "HTTPS chiffre le trafic web ; un logiciel obsolète ou un TLS faible reste risqué.",
+      "zh": "HTTPS 加密 Web 流量；过时软件或弱 TLS 设置仍有风险。"
+    },
+    "fix": {
+      "tr": "Linux: HTTPS gerekmiyorsa web hizmetini durdurun; gerekiyorsa TLS ve yazılımı güncel tutun. Windows: IIS'i kapatın veya erişimi sınırlandırın.",
+      "en": "Linux: Stop the web service if HTTPS is unused; otherwise maintain TLS and software. Windows: Disable IIS or restrict access.",
+      "es": "Linux: Detenga el servicio web si no se usa; mantenga TLS y software actualizados. Windows: Desactive IIS o restrinja el acceso.",
+      "ru": "Linux: остановите веб-службу, если HTTPS не нужен; обновляйте TLS и ПО. Windows: отключите IIS или ограничьте доступ.",
+      "fr": "Linux : arrêtez le service web si HTTPS est inutile ; maintenez TLS et logiciel à jour. Windows : désactivez IIS ou limitez l'accès.",
+      "zh": "Linux：不需要时停止 Web 服务；否则保持 TLS 和软件更新。Windows：禁用 IIS 或限制访问。"
+    }
+  },
+  "445": {
+    "service": "SMB",
+    "risk": "high",
+    "description": {
+      "tr": "SMB paylaşım hizmeti internete açık bırakılırsa dosyalar yetkisiz erişime maruz kalabilir.",
+      "en": "Internet-exposed SMB shares may allow unauthorized access to files.",
+      "es": "Los recursos SMB expuestos a Internet pueden permitir acceso no autorizado a archivos.",
+      "ru": "Общие ресурсы SMB, открытые в интернете, могут допустить несанкционированный доступ к файлам.",
+      "fr": "Les partages SMB exposés à Internet peuvent permettre un accès non autorisé aux fichiers.",
+      "zh": "暴露于互联网的 SMB 共享可能导致文件被未经授权访问。"
+    },
+    "fix": {
+      "tr": "Linux: Samba gerekmiyorsa durdurun ve TCP 445'i engelleyin. Windows: Dosya ve Yazıcı Paylaşımı'nı kapatın veya SMB'yi yalnızca güvenilir LAN'a açın.",
+      "en": "Linux: Stop Samba if unused and block TCP 445. Windows: Disable File and Printer Sharing or limit SMB to trusted LAN.",
+      "es": "Linux: Detenga Samba si no se usa y bloquee TCP 445. Windows: Desactive el uso compartido o limite SMB a la LAN confiable.",
+      "ru": "Linux: остановите Samba, если она не нужна, и заблокируйте TCP 445. Windows: отключите общий доступ или ограничьте SMB доверенной LAN.",
+      "fr": "Linux : arrêtez Samba si elle est inutile et bloquez TCP 445. Windows : désactivez le partage ou limitez SMB au LAN de confiance.",
+      "zh": "Linux：不需要时停止 Samba 并阻止 TCP 445。Windows：关闭文件共享或将 SMB 限制在可信局域网。"
+    }
+  },
+  "465": {
+    "service": "SMTPS",
+    "risk": "medium",
+    "description": {
+      "tr": "Şifreli SMTP gönderimi sağlar; yanlış yapılandırma veya zayıf kimlik doğrulama risk oluşturabilir.",
+      "en": "Encrypted SMTP submission; misconfiguration or weak authentication may create risk.",
+      "es": "Envío SMTP cifrado; una configuración incorrecta o autenticación débil puede crear riesgos.",
+      "ru": "Зашифрованная отправка SMTP; ошибки настройки или слабая аутентификация создают риски.",
+      "fr": "Envoi SMTP chiffré ; une mauvaise configuration ou une authentification faible peut présenter un risque.",
+      "zh": "加密 SMTP 提交；错误配置或弱身份验证可能带来风险。"
+    },
+    "fix": {
+      "tr": "Linux: Posta hizmeti gerekmiyorsa durdurun ve TCP 465'i engelleyin. Windows: SMTP hizmetini kapatın veya erişimi sınırlandırın.",
+      "en": "Linux: Stop the mail service and block TCP 465 if unused. Windows: Disable SMTP or restrict access.",
+      "es": "Linux: Detenga el correo y bloquee TCP 465 si no se usa. Windows: Desactive SMTP o restrinja el acceso.",
+      "ru": "Linux: остановите почтовую службу и заблокируйте TCP 465, если она не нужна. Windows: отключите SMTP или ограничьте доступ.",
+      "fr": "Linux : arrêtez le service de messagerie et bloquez TCP 465 s'il est inutile. Windows : désactivez SMTP ou limitez l'accès.",
+      "zh": "Linux：不需要时停止邮件服务并阻止 TCP 465。Windows：禁用 SMTP 或限制访问。"
+    }
+  },
+  "587": {
+    "service": "SMTP Submission",
+    "risk": "medium",
+    "description": {
+      "tr": "SMTP Submission e-posta gönderimini sağlar; zayıf kimlik doğrulama kötüye kullanılabilir.",
+      "en": "SMTP Submission enables email sending; weak authentication may be abused.",
+      "es": "SMTP Submission permite enviar correo; una autenticación débil puede ser abusada.",
+      "ru": "SMTP Submission обеспечивает отправку почты; слабая аутентификация может быть использована.",
+      "fr": "SMTP Submission permet l'envoi d'e-mails ; une authentification faible peut être détournée.",
+      "zh": "SMTP Submission 支持邮件发送；弱身份验证可能被滥用。"
+    },
+    "fix": {
+      "tr": "Linux: Posta hizmeti gerekmiyorsa durdurun ve TCP 587'yi engelleyin. Windows: SMTP'yi kapatın veya yetkili istemcilerle sınırlandırın.",
+      "en": "Linux: Stop the mail service and block TCP 587 if unused. Windows: Disable SMTP or restrict to authorized clients.",
+      "es": "Linux: Detenga el correo y bloquee TCP 587 si no se usa. Windows: Desactive SMTP o limite a clientes autorizados.",
+      "ru": "Linux: остановите почтовую службу и заблокируйте TCP 587, если она не нужна. Windows: отключите SMTP или ограничьте авторизованными клиентами.",
+      "fr": "Linux : arrêtez le service de messagerie et bloquez TCP 587 s'il est inutile. Windows : désactivez SMTP ou limitez aux clients autorisés.",
+      "zh": "Linux：不需要时停止邮件服务并阻止 TCP 587。Windows：禁用 SMTP 或限制为授权客户端。"
+    }
+  },
+  "631": {
+    "service": "IPP / CUPS",
+    "risk": "medium",
+    "description": {
+      "tr": "Açık yazdırma yönetimi arayüzü yetkisiz yazdırma veya yapılandırma değişikliğine izin verebilir.",
+      "en": "An exposed print-management interface may allow unauthorized printing or configuration changes.",
+      "es": "Una interfaz de impresión expuesta puede permitir impresiones o cambios no autorizados.",
+      "ru": "Открытый интерфейс печати может допустить несанкционированную печать или изменение настроек.",
+      "fr": "Une interface d'impression exposée peut autoriser des impressions ou modifications non autorisées.",
+      "zh": "暴露的打印管理界面可能允许未经授权的打印或配置更改。"
+    },
+    "fix": {
+      "tr": "Linux: CUPS gerekmiyorsa durdurun ve TCP 631'i engelleyin. Windows: Yazdırma Biriktiricisi'ni gerekmiyorsa kapatın ve erişimi sınırlayın.",
+      "en": "Linux: Stop CUPS and block TCP 631 if unused. Windows: Disable Print Spooler if unnecessary and restrict access.",
+      "es": "Linux: Detenga CUPS y bloquee TCP 631 si no se usa. Windows: Desactive Print Spooler si no es necesario y restrinja el acceso.",
+      "ru": "Linux: остановите CUPS и заблокируйте TCP 631, если он не нужен. Windows: отключите Print Spooler при ненадобности и ограничьте доступ.",
+      "fr": "Linux : arrêtez CUPS et bloquez TCP 631 s'il est inutile. Windows : désactivez Print Spooler si nécessaire et limitez l'accès.",
+      "zh": "Linux：不需要时停止 CUPS 并阻止 TCP 631。Windows：不需要时禁用 Print Spooler 并限制访问。"
+    }
+  },
+  "873": {
+    "service": "Rsync",
+    "risk": "high",
+    "description": {
+      "tr": "Yanlış yapılandırılmış Rsync modülleri hassas dosyaları açığa çıkarabilir.",
+      "en": "Misconfigured Rsync modules may expose sensitive files.",
+      "es": "Los módulos Rsync mal configurados pueden exponer archivos sensibles.",
+      "ru": "Неправильно настроенные модули Rsync могут раскрыть конфиденциальные файлы.",
+      "fr": "Des modules Rsync mal configurés peuvent exposer des fichiers sensibles.",
+      "zh": "配置错误的 Rsync 模块可能暴露敏感文件。"
+    },
+    "fix": {
+      "tr": "Linux: rsync daemon gerekmiyorsa durdurun ve TCP 873'ü engelleyin. Windows: Rsync hizmetini kapatın ve portu engelleyin.",
+      "en": "Linux: Stop rsync daemon and block TCP 873 if unused. Windows: Disable the Rsync service and block the port.",
+      "es": "Linux: Detenga rsync daemon y bloquee TCP 873 si no se usa. Windows: Desactive Rsync y bloquee el puerto.",
+      "ru": "Linux: остановите rsync daemon и заблокируйте TCP 873, если он не нужен. Windows: отключите службу Rsync и заблокируйте порт.",
+      "fr": "Linux : arrêtez rsync daemon et bloquez TCP 873 s'il est inutile. Windows : désactivez Rsync et bloquez le port.",
+      "zh": "Linux：不需要时停止 rsync daemon 并阻止 TCP 873。Windows：禁用 Rsync 服务并阻止该端口。"
+    }
+  },
+  "993": {
+    "service": "IMAPS",
+    "risk": "low",
+    "description": {
+      "tr": "IMAPS şifreli e-posta erişimi sağlar; zayıf parola veya eski TLS sürümü risk oluşturabilir.",
+      "en": "IMAPS encrypts email access; weak passwords or old TLS versions may still be risky.",
+      "es": "IMAPS cifra el acceso al correo; contraseñas débiles o TLS antiguo siguen siendo riesgos.",
+      "ru": "IMAPS шифрует доступ к почте; слабые пароли или старые версии TLS остаются риском.",
+      "fr": "IMAPS chiffre l'accès aux e-mails ; mots de passe faibles ou ancien TLS restent risqués.",
+      "zh": "IMAPS 加密邮件访问；弱密码或旧版 TLS 仍有风险。"
+    },
+    "fix": {
+      "tr": "Linux: Gerekmiyorsa posta hizmetini durdurun ve TCP 993'ü engelleyin. Windows: ilgili posta hizmetini kapatın veya sınırlandırın.",
+      "en": "Linux: Stop the mail service and block TCP 993 if unused. Windows: Disable or restrict the mail service.",
+      "es": "Linux: Detenga el correo y bloquee TCP 993 si no se usa. Windows: Desactive o restrinja el servicio.",
+      "ru": "Linux: остановите почтовую службу и заблокируйте TCP 993, если она не нужна. Windows: отключите или ограничьте службу.",
+      "fr": "Linux : arrêtez le service de messagerie et bloquez TCP 993 s'il est inutile. Windows : désactivez ou limitez le service.",
+      "zh": "Linux：不需要时停止邮件服务并阻止 TCP 993。Windows：禁用或限制邮件服务。"
+    }
+  },
+  "995": {
+    "service": "POP3S",
+    "risk": "low",
+    "description": {
+      "tr": "POP3S şifreli e-posta erişimi sağlar; zayıf parola ve eski TLS riski sürer.",
+      "en": "POP3S encrypts email access; weak passwords and old TLS remain risks.",
+      "es": "POP3S cifra el acceso al correo; contraseñas débiles y TLS antiguo siguen siendo riesgos.",
+      "ru": "POP3S шифрует доступ к почте; слабые пароли и старый TLS остаются риском.",
+      "fr": "POP3S chiffre l'accès aux e-mails ; mots de passe faibles et ancien TLS restent risqués.",
+      "zh": "POP3S 加密邮件访问；弱密码和旧版 TLS 仍有风险。"
+    },
+    "fix": {
+      "tr": "Linux: Gerekmiyorsa posta hizmetini durdurun ve TCP 995'i engelleyin. Windows: ilgili posta hizmetini kapatın veya sınırlandırın.",
+      "en": "Linux: Stop the mail service and block TCP 995 if unused. Windows: Disable or restrict the mail service.",
+      "es": "Linux: Detenga el correo y bloquee TCP 995 si no se usa. Windows: Desactive o restrinja el servicio.",
+      "ru": "Linux: остановите почтовую службу и заблокируйте TCP 995, если она не нужна. Windows: отключите или ограничьте службу.",
+      "fr": "Linux : arrêtez le service de messagerie et bloquez TCP 995 s'il est inutile. Windows : désactivez ou limitez le service.",
+      "zh": "Linux：不需要时停止邮件服务并阻止 TCP 995。Windows：禁用或限制邮件服务。"
+    }
+  },
+  "1433": {
+    "service": "Microsoft SQL Server",
+    "risk": "high",
+    "description": {
+      "tr": "Veritabanı portunun internete açık olması yetkisiz erişim ve veri sızıntısı riski taşır.",
+      "en": "An Internet-exposed database port risks unauthorized access and data leakage.",
+      "es": "Un puerto de base de datos expuesto a Internet implica acceso no autorizado y filtración.",
+      "ru": "Открытый в интернете порт базы данных создает риск утечки и несанкционированного доступа.",
+      "fr": "Un port de base de données exposé à Internet risque l'accès non autorisé et les fuites.",
+      "zh": "暴露于互联网的数据库端口存在未经授权访问和数据泄露风险。"
+    },
+    "fix": {
+      "tr": "Linux: SQL Server gerekmiyorsa durdurun ve TCP 1433'ü engelleyin. Windows: SQL Server'ı kapatın veya yalnızca uygulama sunucularına izin verin.",
+      "en": "Linux: Stop SQL Server and block TCP 1433 if unused. Windows: Stop SQL Server or allow only application servers.",
+      "es": "Linux: Detenga SQL Server y bloquee TCP 1433 si no se usa. Windows: Detenga SQL Server o permita solo servidores de aplicaciones.",
+      "ru": "Linux: остановите SQL Server и заблокируйте TCP 1433, если он не нужен. Windows: остановите SQL Server или разрешите только серверы приложений.",
+      "fr": "Linux : arrêtez SQL Server et bloquez TCP 1433 s'il est inutile. Windows : arrêtez SQL Server ou autorisez uniquement les serveurs applicatifs.",
+      "zh": "Linux：不需要时停止 SQL Server 并阻止 TCP 1433。Windows：停止 SQL Server 或仅允许应用服务器访问。"
+    }
+  },
+  "2049": {
+    "service": "NFS",
+    "risk": "high",
+    "description": {
+      "tr": "NFS paylaşım izinleri yanlışsa dosyalar yetkisiz erişime açılabilir.",
+      "en": "Incorrect NFS export permissions may expose files to unauthorized access.",
+      "es": "Los permisos NFS incorrectos pueden exponer archivos a accesos no autorizados.",
+      "ru": "Неверные разрешения NFS могут открыть файлы для несанкционированного доступа.",
+      "fr": "Des autorisations NFS incorrectes peuvent exposer les fichiers à un accès non autorisé.",
+      "zh": "NFS 导出权限错误可能使文件遭到未经授权的访问。"
+    },
+    "fix": {
+      "tr": "Linux: NFS gerekmiyorsa nfs-server'ı durdurun ve TCP 2049'u engelleyin. Windows: NFS özelliğini kaldırın veya erişimi sınırlandırın.",
+      "en": "Linux: Stop nfs-server and block TCP 2049 if unused. Windows: Remove NFS or restrict access.",
+      "es": "Linux: Detenga nfs-server y bloquee TCP 2049 si no se usa. Windows: Elimine NFS o restrinja el acceso.",
+      "ru": "Linux: остановите nfs-server и заблокируйте TCP 2049, если он не нужен. Windows: удалите NFS или ограничьте доступ.",
+      "fr": "Linux : arrêtez nfs-server et bloquez TCP 2049 s'il est inutile. Windows : supprimez NFS ou limitez l'accès.",
+      "zh": "Linux：不需要时停止 nfs-server 并阻止 TCP 2049。Windows：移除 NFS 或限制访问。"
+    }
+  },
+  "3306": {
+    "service": "MySQL",
+    "risk": "high",
+    "description": {
+      "tr": "MySQL'in dışarıya açık olması veritabanına yetkisiz erişim riskini artırır.",
+      "en": "Public MySQL exposure increases the risk of unauthorized database access.",
+      "es": "La exposición pública de MySQL aumenta el riesgo de acceso no autorizado.",
+      "ru": "Публичная доступность MySQL повышает риск несанкционированного доступа к базе данных.",
+      "fr": "L'exposition publique de MySQL augmente le risque d'accès non autorisé à la base.",
+      "zh": "MySQL 公开暴露会增加数据库遭到未经授权访问的风险。"
+    },
+    "fix": {
+      "tr": "Linux: MySQL gerekmiyorsa durdurun ve TCP 3306'yı engelleyin. Windows: MySQL hizmetini kapatın veya erişimi uygulama sunucularıyla sınırlandırın.",
+      "en": "Linux: Stop MySQL and block TCP 3306 if unused. Windows: Stop MySQL or restrict access to application servers.",
+      "es": "Linux: Detenga MySQL y bloquee TCP 3306 si no se usa. Windows: Detenga MySQL o limite el acceso a servidores de aplicaciones.",
+      "ru": "Linux: остановите MySQL и заблокируйте TCP 3306, если он не нужен. Windows: остановите MySQL или ограничьте доступ серверами приложений.",
+      "fr": "Linux : arrêtez MySQL et bloquez TCP 3306 s'il est inutile. Windows : arrêtez MySQL ou limitez l'accès aux serveurs applicatifs.",
+      "zh": "Linux：不需要时停止 MySQL 并阻止 TCP 3306。Windows：停止 MySQL 或限制为应用服务器访问。"
+    }
+  },
+  "3389": {
+    "service": "RDP",
+    "risk": "high",
+    "description": {
+      "tr": "RDP'nin internete açık olması parola saldırıları ve yetkisiz uzaktan erişim riskini artırır.",
+      "en": "Internet-exposed RDP increases password-attack and unauthorized remote-access risks.",
+      "es": "RDP expuesto a Internet aumenta los riesgos de ataques de contraseña y acceso remoto no autorizado.",
+      "ru": "Открытый в интернете RDP повышает риск атак на пароли и несанкционированного удаленного доступа.",
+      "fr": "Un RDP exposé à Internet augmente les risques d'attaques par mot de passe et d'accès distant non autorisé.",
+      "zh": "RDP 暴露于互联网会增加密码攻击和未经授权远程访问的风险。"
+    },
+    "fix": {
+      "tr": "Linux: RDP kullanılıyorsa VPN ve güvenilir IP'lerle sınırlandırın. Windows: Uzak Masaüstü'nü gerekmiyorsa kapatın ve TCP 3389'u engelleyin.",
+      "en": "Linux: Restrict RDP through VPN and trusted IPs. Windows: Disable Remote Desktop if unused and block TCP 3389.",
+      "es": "Linux: Restrinja RDP mediante VPN e IP confiables. Windows: Desactive Escritorio remoto si no se usa y bloquee TCP 3389.",
+      "ru": "Linux: ограничьте RDP через VPN и доверенные IP. Windows: отключите удаленный рабочий стол, если он не нужен, и заблокируйте TCP 3389.",
+      "fr": "Linux : limitez RDP via VPN et IP de confiance. Windows : désactivez le Bureau à distance s'il est inutile et bloquez TCP 3389.",
+      "zh": "Linux：通过 VPN 和可信 IP 限制 RDP。Windows：不需要时关闭远程桌面并阻止 TCP 3389。"
+    }
+  },
+  "5432": {
+    "service": "PostgreSQL",
+    "risk": "high",
+    "description": {
+      "tr": "PostgreSQL erişim kuralları yanlışsa veritabanı verileri açığa çıkabilir.",
+      "en": "Incorrect PostgreSQL access rules may expose database data.",
+      "es": "Las reglas de acceso incorrectas de PostgreSQL pueden exponer datos.",
+      "ru": "Неверные правила доступа PostgreSQL могут раскрыть данные базы.",
+      "fr": "Des règles d'accès PostgreSQL incorrectes peuvent exposer les données.",
+      "zh": "PostgreSQL 访问规则错误可能泄露数据库数据。"
+    },
+    "fix": {
+      "tr": "Linux: PostgreSQL gerekmiyorsa durdurun ve TCP 5432'yi engelleyin. Windows: hizmeti kapatın veya erişimi güvenilir uygulama sunucularıyla sınırlayın.",
+      "en": "Linux: Stop PostgreSQL and block TCP 5432 if unused. Windows: Stop it or restrict access to trusted application servers.",
+      "es": "Linux: Detenga PostgreSQL y bloquee TCP 5432 si no se usa. Windows: Deténgalo o limite el acceso a servidores confiables.",
+      "ru": "Linux: остановите PostgreSQL и заблокируйте TCP 5432, если он не нужен. Windows: остановите его или ограничьте доступ доверенными серверами приложений.",
+      "fr": "Linux : arrêtez PostgreSQL et bloquez TCP 5432 s'il est inutile. Windows : arrêtez-le ou limitez l'accès aux serveurs applicatifs de confiance.",
+      "zh": "Linux：不需要时停止 PostgreSQL 并阻止 TCP 5432。Windows：停止服务或限制为可信应用服务器访问。"
+    }
+  },
+  "5900": {
+    "service": "VNC",
+    "risk": "high",
+    "description": {
+      "tr": "VNC uzaktan masaüstü erişimi sağlar; zayıf parola veya korumasız bağlantı yetkisiz erişime yol açabilir.",
+      "en": "VNC provides remote desktop access; weak passwords or unprotected connections may allow unauthorized access.",
+      "es": "VNC permite acceso remoto; contraseñas débiles o conexiones sin protección pueden permitir accesos no autorizados.",
+      "ru": "VNC обеспечивает удаленный доступ; слабые пароли или незащищенные соединения могут привести к несанкционированному доступу.",
+      "fr": "VNC permet l'accès distant ; des mots de passe faibles ou connexions non protégées peuvent permettre un accès non autorisé.",
+      "zh": "VNC 提供远程桌面访问；弱密码或不受保护的连接可能导致未经授权访问。"
+    },
+    "fix": {
+      "tr": "Linux: VNC gerekmiyorsa durdurun ve TCP 5900'ı engelleyin. Windows: VNC hizmetini kapatın veya VPN ile sınırlandırın.",
+      "en": "Linux: Stop VNC and block TCP 5900 if unused. Windows: Disable VNC or restrict it through VPN.",
+      "es": "Linux: Detenga VNC y bloquee TCP 5900 si no se usa. Windows: Desactive VNC o restrínjalo mediante VPN.",
+      "ru": "Linux: остановите VNC и заблокируйте TCP 5900, если он не нужен. Windows: отключите VNC или ограничьте через VPN.",
+      "fr": "Linux : arrêtez VNC et bloquez TCP 5900 s'il est inutile. Windows : désactivez VNC ou limitez-le via VPN.",
+      "zh": "Linux：不需要时停止 VNC 并阻止 TCP 5900。Windows：禁用 VNC 或通过 VPN 限制访问。"
+    }
+  },
+  "6379": {
+    "service": "Redis",
+    "risk": "high",
+    "description": {
+      "tr": "Korumasız Redis erişimi veri okunmasına, değiştirilmesine veya silinmesine yol açabilir.",
+      "en": "Unprotected Redis access may allow data reading, modification, or deletion.",
+      "es": "El acceso Redis sin protección puede permitir leer, modificar o borrar datos.",
+      "ru": "Незащищенный доступ к Redis может позволить читать, изменять или удалять данные.",
+      "fr": "Un accès Redis non protégé peut permettre de lire, modifier ou supprimer des données.",
+      "zh": "未受保护的 Redis 访问可能允许读取、修改或删除数据。"
+    },
+    "fix": {
+      "tr": "Linux: Redis gerekmiyorsa durdurun ve TCP 6379'u engelleyin. Windows: Redis hizmetini kapatın veya yalnızca yerel/güvenilir ağlara açın.",
+      "en": "Linux: Stop Redis and block TCP 6379 if unused. Windows: Stop Redis or limit it to trusted local networks.",
+      "es": "Linux: Detenga Redis y bloquee TCP 6379 si no se usa. Windows: Detenga Redis o limite a redes locales confiables.",
+      "ru": "Linux: остановите Redis и заблокируйте TCP 6379, если он не нужен. Windows: остановите Redis или ограничьте доверенными локальными сетями.",
+      "fr": "Linux : arrêtez Redis et bloquez TCP 6379 s'il est inutile. Windows : arrêtez Redis ou limitez-le aux réseaux locaux de confiance.",
+      "zh": "Linux：不需要时停止 Redis 并阻止 TCP 6379。Windows：停止 Redis 或限制在可信局域网。"
+    }
+  },
+  "8080": {
+    "service": "HTTP Alternate",
+    "risk": "medium",
+    "description": {
+      "tr": "Alternatif HTTP portunda geliştirme veya yönetim arayüzleri yanlışlıkla dışarı açılabilir.",
+      "en": "Development or administration interfaces may be unintentionally exposed on an alternate HTTP port.",
+      "es": "Las interfaces de desarrollo o administración pueden exponerse accidentalmente en un puerto HTTP alternativo.",
+      "ru": "Интерфейсы разработки или управления могут случайно оказаться открыты на альтернативном HTTP-порту.",
+      "fr": "Des interfaces de développement ou d'administration peuvent être exposées par erreur sur un port HTTP alternatif.",
+      "zh": "备用 HTTP 端口上的开发或管理界面可能意外暴露。"
+    },
+    "fix": {
+      "tr": "Linux: İlgili web servisini gerekmiyorsa durdurun ve TCP 8080'i engelleyin. Windows: Uygulamayı kapatın veya port erişimini sınırlandırın.",
+      "en": "Linux: Stop the related web service and block TCP 8080 if unused. Windows: Disable the application or restrict access.",
+      "es": "Linux: Detenga el servicio web y bloquee TCP 8080 si no se usa. Windows: Desactive la aplicación o restrinja el acceso.",
+      "ru": "Linux: остановите веб-службу и заблокируйте TCP 8080, если она не нужна. Windows: отключите приложение или ограничьте доступ.",
+      "fr": "Linux : arrêtez le service web et bloquez TCP 8080 s'il est inutile. Windows : désactivez l'application ou limitez l'accès.",
+      "zh": "Linux：不需要时停止相关 Web 服务并阻止 TCP 8080。Windows：禁用应用或限制访问。"
+    }
+  },
+  "9200": {
+    "service": "Elasticsearch",
+    "risk": "high",
+    "description": {
+      "tr": "Kimlik doğrulaması veya ağ kısıtlaması olmayan Elasticsearch API hassas verileri açığa çıkarabilir.",
+      "en": "An Elasticsearch API without authentication or network restrictions may expose sensitive data.",
+      "es": "Una API Elasticsearch sin autenticación o restricciones puede exponer datos sensibles.",
+      "ru": "API Elasticsearch без аутентификации или сетевых ограничений может раскрыть конфиденциальные данные.",
+      "fr": "Une API Elasticsearch sans authentification ni restrictions réseau peut exposer des données sensibles.",
+      "zh": "缺少身份验证或网络限制的 Elasticsearch API 可能泄露敏感数据。"
+    },
+    "fix": {
+      "tr": "Linux: Elasticsearch gerekmiyorsa durdurun ve TCP 9200'i engelleyin. Windows: hizmeti kapatın veya erişimi güvenilir uygulama sunucularıyla sınırlayın.",
+      "en": "Linux: Stop Elasticsearch and block TCP 9200 if unused. Windows: Stop it or restrict access to trusted application servers.",
+      "es": "Linux: Detenga Elasticsearch y bloquee TCP 9200 si no se usa. Windows: Deténgalo o limite el acceso a servidores confiables.",
+      "ru": "Linux: остановите Elasticsearch и заблокируйте TCP 9200, если он не нужен. Windows: остановите его или ограничьте доступ доверенными серверами.",
+      "fr": "Linux : arrêtez Elasticsearch et bloquez TCP 9200 s'il est inutile. Windows : arrêtez-le ou limitez l'accès aux serveurs de confiance.",
+      "zh": "Linux：不需要时停止 Elasticsearch 并阻止 TCP 9200。Windows：停止服务或限制为可信应用服务器访问。"
+    }
+  }
+}
