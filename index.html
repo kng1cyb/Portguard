@@ -3,73 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Port Bekçisi: sunucunda açık kalan kapıları bul</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<title>Port Bekçisi</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Unbounded:wght@500;900&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef1f3;--ink:#14263a;--soft:#4d5f73;--line:#c3ccd5;--panel:#22374d;--tape:#f4cf3a;--risk:#d63f31;--ok:#2f9e6e}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a26;--ink:#e6edf3;--soft:#9fb0c1;--line:#2c3f54;--panel:#1b2c40}}
+:root{color-scheme:dark;--bg:#020703;--g:#35ff6b;--d:#0f5a27;--t:#b9e8c4;--r:#ff4d4d}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
-main,header,footer{max-width:920px;margin:auto;padding:0 24px}
-header{display:flex;justify-content:space-between;padding-top:24px;font-weight:700}
-a{color:inherit;text-underline-offset:4px}
-h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;font-stretch:72%;font-weight:800;margin:72px 0 20px;max-width:14ch}
-h2{font-size:1.6rem;font-stretch:80%;margin:72px 0 16px}
-p{max-width:60ch;color:var(--soft)}
-.panel{background:var(--panel);border-radius:6px;padding:22px;margin-top:40px;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
-.port{font:600 14px Archivo,system-ui,sans-serif;color:#fff;background:none;border:0;cursor:pointer}
-.port i{display:block;height:38px;margin-bottom:6px;background:#0a121c;border:2px solid #6d8299;border-radius:3px 3px 8px 8px;position:relative}
-.port i::after{content:"";position:absolute;top:5px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--c)}
-.port[aria-pressed=true] i{border-color:var(--tape)}
-.port:focus-visible{outline:2px solid var(--tape)}
-.note{background:var(--tape);color:#14263a;padding:14px 18px;margin-top:12px;min-height:5.5em}
-.legend{font-size:14px;margin-top:8px}
-ol{padding-left:1.2em;max-width:60ch}
-li{margin-bottom:12px}
-footer{border-top:1px solid var(--line);margin-top:80px;padding-block:24px;font-size:14px;color:var(--soft)}
-@media(max-width:600px){.panel{grid-template-columns:repeat(4,1fr)}}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:18px/1.6 "Chakra Petch",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-100% 0 0;background:linear-gradient(var(--d) 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,var(--d) 1px,transparent 1px) 0 0/46px 100%;opacity:.22;animation:akis 12s linear infinite;z-index:-1;height:200%}
+@keyframes akis{to{transform:translateY(46px)}}
+section,header,footer{max-width:1040px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;font-family:VT323,monospace;font-size:24px;color:var(--g)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;min-height:80vh}
+h1{font:900 clamp(2rem,5.4vw,4rem)/1.1 Unbounded,sans-serif;color:var(--g);text-shadow:0 0 24px #35ff6b66;margin-bottom:20px}
+h2{font:500 1.7rem Unbounded,sans-serif;color:var(--g);margin-bottom:20px}
+.btn{display:inline-block;margin-top:24px;padding:12px 24px;border:2px solid var(--g);color:var(--g);text-decoration:none;font-weight:600;background:linear-gradient(var(--g),var(--g)) 0 0/0 100% no-repeat;transition:.35s}
+.btn:hover,.btn:focus-visible{background-size:100% 100%;color:var(--bg)}
+canvas{width:100%;max-width:420px;aspect-ratio:1;justify-self:center}
+.bant{overflow:hidden;border-block:1px solid var(--d);white-space:nowrap;font:28px VT323,monospace;color:var(--g);padding:8px 0}
+.bant div{display:inline-block;animation:kay 22s linear infinite}
+@keyframes kay{to{transform:translateX(-50%)}}
+pre{font:22px/1.4 VT323,monospace;background:#041008;border:1px solid var(--d);padding:20px;min-height:250px;white-space:pre-wrap;color:var(--g);box-shadow:0 0 40px #35ff6b22}
+pre::after{content:"█";animation:yan 1s steps(1) infinite}
+@keyframes yan{50%{opacity:0}}
+ol{list-style:none}
+li{padding:20px 0;border-bottom:1px solid var(--d);transition:padding .3s,color .3s}
+li:hover{padding-left:20px;color:var(--g)}
+.gel{opacity:0;transform:translateY(40px);transition:.8s}
+.gel.var{opacity:1;transform:none}
+footer{font-size:15px;opacity:.7;margin-top:48px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><span>Port Bekçisi</span><a href="#nasil">Nasıl çalışacak?</a></header>
-<main>
-  <h1>Sunucunda hangi kapılar açık kaldı?</h1>
-  <p>Port Bekçisi, web sunucunda gereksiz yere açık duran portları bulup hangisinin neden riskli olduğunu söylemek için geliştiriliyor.</p>
-
-  <div class="panel" id="panel"></div>
-  <div class="note" id="note" aria-live="polite"></div>
-  <p class="legend">Bu bir örnek sunucu, gerçek tarama sonucu değil. Bir porta tıkla. Yeşil: beklenen, kırmızı: riskli, ışıksız: kapalı.</p>
-
-  <h2 id="nasil">Nasıl çalışacak?</h2>
+<header><span>port_bekçisi</span><span id="saat"></span></header>
+<section class="hero">
+  <div>
+    <h1 id="baslik">Açık kapı bırakma</h1>
+    <p>Web sunucunda gereksiz yere açık kalan riskli portları bulmak için geliştirilen araç.</p>
+    <a class="btn" href="#tarama">Örnek taramayı izle</a>
+  </div>
+  <canvas id="radar" width="420" height="420" role="img" aria-label="Portları tarayan örnek radar"></canvas>
+</section>
+<div class="bant" aria-hidden="true"><div id="bant"></div></div>
+<section id="tarama" class="gel">
+  <h2>Örnek tarama</h2>
+  <pre id="term"></pre>
+</section>
+<section class="gel">
+  <h2>Nasıl çalışacak?</h2>
   <ol>
-    <li>Python ile yazılan tarayıcı, sana ait sunucunun portlarını kontrol eder.</li>
-    <li>Açık portları senin belirlediğin izin listesiyle karşılaştırır.</li>
-    <li>Fazladan açık olanları, riskini ve nasıl kapatılacağını raporlar.</li>
+    <li>Tarayıcı, sana ait sunucunun portlarını kontrol eder.</li>
+    <li>Açık portları izin listenle karşılaştırır.</li>
+    <li>Riskli olanları ve nasıl kapatılacağını raporlar.</li>
   </ol>
-
-  <h2>Durum</h2>
-  <p>Proje yeni başladı. Önce site, sırada tarayıcının ilk sürümü var.</p>
-</main>
-<footer>Yalnızca sahibi olduğun veya yazılı izin aldığın sunucuları tara.</footer>
+</section>
+<footer>Proje geliştirme aşamasında; ekrandaki taramalar örnektir. Yalnızca kendi sunucunu veya yazılı izin aldıklarını tara.</footer>
 <script>
-const R="var(--risk)",G="var(--ok)",X="transparent";
-const ports=[
-[21,R,"FTP: parolalar şifrelenmeden gider. SFTP kullan, bu portu kapat."],
-[22,G,"SSH: uzaktan yönetim. Anahtarla giriş kullan ve mümkünse IP ile sınırla."],
-[23,R,"Telnet: tüm trafik düz metindir. Kapat, yerine SSH kullan."],
-[25,X,"SMTP: e-posta iletimi. Bu örnekte kapalı."],
-[80,G,"HTTP: web trafiği. HTTPS’e yönlendirmesi beklenir."],
-[443,G,"HTTPS: şifreli web trafiği. Açık olması normal."],
-[3306,R,"MySQL: veritabanı internete açık olmamalı. Yalnızca localhost’tan dinlet."],
-[3389,X,"RDP: Windows uzak masaüstü. Bu örnekte kapalı."]];
-const panel=document.getElementById("panel"),note=document.getElementById("note");
-ports.forEach(([n,c,t])=>{
-  const b=document.createElement("button");
-  b.className="port";b.style.setProperty("--c",c);b.innerHTML="<i></i>"+n;
-  b.onclick=()=>{[...panel.children].forEach(x=>x.setAttribute("aria-pressed",x===b));note.textContent=n+". port. "+t};
-  panel.append(b);
-  if(n===3306)b.click();
-});
+const $=id=>document.getElementById(id),az=matchMedia("(prefers-reduced-motion:reduce)").matches;
+setInterval(()=>$("saat").textContent=new Date().toLocaleTimeString("tr-TR"),1000);
+$("bant").textContent="21 FTP  //  22 SSH  //  23 TELNET  //  80 HTTP  //  443 HTTPS  //  3306 MYSQL  //  3389 RDP  //  ".repeat(4);
+
+const yazi=$("baslik").textContent,h=$("baslik");let k=0;
+if(!az){const s=setInterval(()=>{h.textContent=[...yazi].map((c,i)=>i<k||c===" "?c:"01#$%&"[Math.random()*6|0]).join("");k+=.5;if(k>yazi.length){h.textContent=yazi;clearInterval(s)}},45)}
+
+const x=$("radar").getContext("2d"),P=[[21,.7,.8,1],[22,2,.45],[80,3.3,.7],[443,4.2,.35],[3306,5.3,.75,1],[23,1.4,.65,1]];
+function ciz(t){
+  const a=az?0:(t/900)%(Math.PI*2);
+  x.clearRect(0,0,420,420);x.save();x.translate(210,210);
+  x.strokeStyle="#0f5a27";[50,100,150,200].forEach(r=>{x.beginPath();x.arc(0,0,r,0,7);x.stroke()});
+  for(let i=0;i<40;i++){x.fillStyle=`rgba(53,255,107,${.3*(1-i/40)})`;x.beginPath();x.moveTo(0,0);x.arc(0,0,200,a-(i+1)*.025,a-i*.025);x.fill()}
+  x.font="22px VT323,monospace";
+  P.forEach(([n,p,u,risk])=>{
+    const iz=az?1:1-((a-p+7)%(Math.PI*2))/(Math.PI*2),px=Math.cos(p)*u*200,py=Math.sin(p)*u*200;
+    x.globalAlpha=.25+.75*iz;x.fillStyle=risk?"#ff4d4d":"#35ff6b";
+    x.beginPath();x.arc(px,py,5+4*iz,0,7);x.fill();x.fillText(n,px+12,py+6);
+  });
+  x.restore();if(!az)requestAnimationFrame(ciz);
+}
+requestAnimationFrame(ciz);
+
+const metin="> örnek sunucu taranıyor...\n[AÇIK]   22   SSH     beklenen\n[AÇIK]   80   HTTP    beklenen\n[AÇIK]   443  HTTPS   beklenen\n[RİSK]   21   FTP     kapat, SFTP kullan\n[RİSK]   23   TELNET  kapat, SSH kullan\n[RİSK]   3306 MYSQL   dışarıya kapat\n> 3 riskli port bulundu";
+let basladi=false,i=0;
+function yaz(){$("term").textContent=metin.slice(0,++i);if(i<metin.length)setTimeout(yaz,28)}
+const g=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("var");if(e.target.id==="tarama"&&!basladi){basladi=true;yaz()}}),{threshold:.15});
+document.querySelectorAll(".gel").forEach(e=>g.observe(e));
 </script>
 </body>
 </html>
