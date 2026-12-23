@@ -51,12 +51,12 @@
       "zh": "SSH 提供远程管理；弱密码或错误配置可能导致未经授权的访问。"
     },
     "fix": {
-      "tr": "Linux: Gerekmiyorsa SSH hizmetini durdurun ve TCP 22'yi engelleyin. Windows: OpenSSH Server'ı kapatın ve TCP 22'yi engelleyin.",
-      "en": "Linux: Stop SSH if unused and block TCP 22. Windows: Disable OpenSSH Server and block TCP 22.",
-      "es": "Linux: Detenga SSH si no se utiliza y bloquee TCP 22. Windows: Desactive OpenSSH Server y bloquee TCP 22.",
-      "ru": "Linux: Остановите SSH, если он не нужен, и заблокируйте TCP 22. Windows: отключите OpenSSH Server и заблокируйте TCP 22.",
-      "fr": "Linux : arrêtez SSH s'il est inutile et bloquez TCP 22. Windows : désactivez OpenSSH Server et bloquez TCP 22.",
-      "zh": "Linux：不需要时停止 SSH 并阻止 TCP 22。Windows：禁用 OpenSSH Server 并阻止 TCP 22。"
+      "tr": "SSH'ı kapatmadan önce başka bir erişim yolun olduğundan emin ol. Yönetim için gerekliyse açık bırak, güvenilir IP'lerle sınırla ve anahtarla giriş kullan.",
+      "en": "Before closing SSH, make sure you have another way in. If you need it for administration, keep it, limit it to trusted IPs and use key login.",
+      "es": "Antes de cerrar SSH, asegúrate de tener otro acceso. Si lo necesitas para administrar, mantenlo, limítalo a IP de confianza y usa claves.",
+      "ru": "Прежде чем закрывать SSH, убедитесь, что есть другой доступ. Если он нужен для управления, оставьте, ограничьте доверенными IP и используйте ключи.",
+      "fr": "Avant de fermer SSH, vérifiez que vous avez un autre accès. S’il sert à l’administration, gardez-le, limitez-le à des IP de confiance et utilisez des clés.",
+      "zh": "关闭 SSH 前，请确认还有其他访问方式。如需用于管理，请保留并限制为受信任 IP，使用密钥登录。"
     }
   },
   "23": {
@@ -657,6 +657,66 @@
       "ru": "Linux: остановите Elasticsearch и заблокируйте TCP 9200, если он не нужен. Windows: остановите его или ограничьте доступ доверенными серверами.",
       "fr": "Linux : arrêtez Elasticsearch et bloquez TCP 9200 s'il est inutile. Windows : arrêtez-le ou limitez l'accès aux serveurs de confiance.",
       "zh": "Linux：不需要时停止 Elasticsearch 并阻止 TCP 9200。Windows：停止服务或限制为可信应用服务器访问。"
+    }
+  },
+  "2375": {
+    "service": "Docker API",
+    "risk": "high",
+    "description": {
+      "tr": "Şifresiz ve kimlik doğrulamasız Docker API, sunucunun tamamen ele geçirilmesine yol açabilir.",
+      "en": "An unencrypted, unauthenticated Docker API can lead to full server takeover.",
+      "es": "Una API de Docker sin cifrado ni autenticación puede permitir el control total del servidor.",
+      "ru": "Docker API без шифрования и аутентификации может привести к полному захвату сервера.",
+      "fr": "Une API Docker sans chiffrement ni authentification peut mener à la prise de contrôle du serveur.",
+      "zh": "未加密且无认证的 Docker API 可能导致服务器被完全控制。"
+    },
+    "fix": {
+      "tr": "Linux: Docker API gerekmiyorsa durdurun; gerekiyorsa yalnızca 127.0.0.1 veya güvenilir IP'lere açın (TCP 2375). Windows: hizmeti kapatın veya güvenlik duvarıyla 2375 numaralı TCP portunu sınırlayın.",
+      "en": "Linux: stop Docker API if unused; otherwise bind it to 127.0.0.1 or trusted IPs only (TCP 2375). Windows: disable the service or restrict TCP 2375 in the firewall.",
+      "es": "Linux: detenga Docker API si no se usa; si es necesario, limítelo a 127.0.0.1 o IP de confianza (TCP 2375). Windows: desactive el servicio o restrinja TCP 2375 en el cortafuegos.",
+      "ru": "Linux: остановите Docker API, если он не нужен; иначе разрешите только 127.0.0.1 или доверенные IP (TCP 2375). Windows: отключите службу или ограничьте TCP 2375 в брандмауэре.",
+      "fr": "Linux : arrêtez Docker API s’il est inutile ; sinon limitez-le à 127.0.0.1 ou à des IP de confiance (TCP 2375). Windows : désactivez le service ou restreignez TCP 2375 dans le pare-feu.",
+      "zh": "Linux：不需要时停止 Docker API；否则仅允许 127.0.0.1 或受信任的 IP 访问（TCP 2375）。Windows：停用该服务，或在防火墙中限制 TCP 2375。"
+    }
+  },
+  "11211": {
+    "service": "Memcached",
+    "risk": "high",
+    "description": {
+      "tr": "Dışarıya açık Memcached önbellekteki verileri sızdırabilir.",
+      "en": "An exposed Memcached can leak cached data.",
+      "es": "Un Memcached expuesto puede filtrar los datos en caché.",
+      "ru": "Открытый Memcached может привести к утечке кэшированных данных.",
+      "fr": "Un Memcached exposé peut divulguer les données en cache.",
+      "zh": "暴露的 Memcached 可能泄露缓存数据。"
+    },
+    "fix": {
+      "tr": "Linux: Memcached gerekmiyorsa durdurun; gerekiyorsa yalnızca 127.0.0.1 veya güvenilir IP'lere açın (TCP 11211). Windows: hizmeti kapatın veya güvenlik duvarıyla 11211 numaralı TCP portunu sınırlayın.",
+      "en": "Linux: stop Memcached if unused; otherwise bind it to 127.0.0.1 or trusted IPs only (TCP 11211). Windows: disable the service or restrict TCP 11211 in the firewall.",
+      "es": "Linux: detenga Memcached si no se usa; si es necesario, limítelo a 127.0.0.1 o IP de confianza (TCP 11211). Windows: desactive el servicio o restrinja TCP 11211 en el cortafuegos.",
+      "ru": "Linux: остановите Memcached, если он не нужен; иначе разрешите только 127.0.0.1 или доверенные IP (TCP 11211). Windows: отключите службу или ограничьте TCP 11211 в брандмауэре.",
+      "fr": "Linux : arrêtez Memcached s’il est inutile ; sinon limitez-le à 127.0.0.1 ou à des IP de confiance (TCP 11211). Windows : désactivez le service ou restreignez TCP 11211 dans le pare-feu.",
+      "zh": "Linux：不需要时停止 Memcached；否则仅允许 127.0.0.1 或受信任的 IP 访问（TCP 11211）。Windows：停用该服务，或在防火墙中限制 TCP 11211。"
+    }
+  },
+  "27017": {
+    "service": "MongoDB",
+    "risk": "high",
+    "description": {
+      "tr": "Korumasız MongoDB veritabanının okunmasına veya silinmesine yol açabilir.",
+      "en": "An unprotected MongoDB can let others read or delete the database.",
+      "es": "Un MongoDB sin protección permite leer o borrar la base de datos.",
+      "ru": "Незащищённый MongoDB позволяет читать или удалить базу данных.",
+      "fr": "Un MongoDB non protégé permet de lire ou supprimer la base de données.",
+      "zh": "未受保护的 MongoDB 可能被读取或删除数据库。"
+    },
+    "fix": {
+      "tr": "Linux: MongoDB gerekmiyorsa durdurun; gerekiyorsa yalnızca 127.0.0.1 veya güvenilir IP'lere açın (TCP 27017). Windows: hizmeti kapatın veya güvenlik duvarıyla 27017 numaralı TCP portunu sınırlayın.",
+      "en": "Linux: stop MongoDB if unused; otherwise bind it to 127.0.0.1 or trusted IPs only (TCP 27017). Windows: disable the service or restrict TCP 27017 in the firewall.",
+      "es": "Linux: detenga MongoDB si no se usa; si es necesario, limítelo a 127.0.0.1 o IP de confianza (TCP 27017). Windows: desactive el servicio o restrinja TCP 27017 en el cortafuegos.",
+      "ru": "Linux: остановите MongoDB, если он не нужен; иначе разрешите только 127.0.0.1 или доверенные IP (TCP 27017). Windows: отключите службу или ограничьте TCP 27017 в брандмауэре.",
+      "fr": "Linux : arrêtez MongoDB s’il est inutile ; sinon limitez-le à 127.0.0.1 ou à des IP de confiance (TCP 27017). Windows : désactivez le service ou restreignez TCP 27017 dans le pare-feu.",
+      "zh": "Linux：不需要时停止 MongoDB；否则仅允许 127.0.0.1 或受信任的 IP 访问（TCP 27017）。Windows：停用该服务，或在防火墙中限制 TCP 27017。"
     }
   }
 }
