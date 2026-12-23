@@ -83,6 +83,7 @@ h1{overflow-wrap:break-word}.hero>*{min-width:0}
 <section class="gel">
   <h2 data-i="rbas"></h2>
   <p data-i="rtxt"></p>
+  <p data-i="tcp"></p>
   <label class="btn"><span data-i="rsec"></span><input id="dosya" type="file" accept=".json,application/json"></label>
   <div id="sonuc" aria-live="polite"></div>
 </section>
@@ -123,6 +124,7 @@ requestAnimationFrame(ciz);
 
 const RT={"tr": {"rbas": "Raporunu görüntüle", "rtxt": "report.json dosyanı seç. Dosya cihazından çıkmaz, yalnızca tarayıcında okunur.", "rsec": "Rapor seç", "rhata": "Bu dosya geçerli bir Port Guard raporu değil.", "racik": "açık port", "rizin": "izinli", "rbek": "izin listesinde", "rfazla": "beklenmeyen"}, "en": {"rbas": "View your report", "rtxt": "Choose your report.json. The file never leaves your device; it is read only in your browser.", "rsec": "Choose report", "rhata": "This file is not a valid Port Guard report.", "racik": "open ports", "rizin": "allowed", "rbek": "on allow list", "rfazla": "unexpected"}, "es": {"rbas": "Ver tu informe", "rtxt": "Elige tu report.json. El archivo no sale de tu dispositivo; solo se lee en tu navegador.", "rsec": "Elegir informe", "rhata": "Este archivo no es un informe válido de Port Guard.", "racik": "puertos abiertos", "rizin": "permitidos", "rbek": "en la lista permitida", "rfazla": "inesperado"}, "ru": {"rbas": "Посмотреть отчёт", "rtxt": "Выберите report.json. Файл не покидает устройство и читается только в браузере.", "rsec": "Выбрать отчёт", "rhata": "Это не корректный отчёт Port Guard.", "racik": "открытых портов", "rizin": "разрешённых", "rbek": "в списке разрешённых", "rfazla": "неожиданный"}, "fr": {"rbas": "Voir votre rapport", "rtxt": "Choisissez votre report.json. Le fichier reste sur votre appareil et n’est lu que dans votre navigateur.", "rsec": "Choisir un rapport", "rhata": "Ce fichier n’est pas un rapport Port Guard valide.", "racik": "ports ouverts", "rizin": "autorisés", "rbek": "dans la liste autorisée", "rfazla": "inattendu"}, "zh": {"rbas": "查看您的报告", "rtxt": "请选择 report.json。文件不会离开您的设备，仅在浏览器中读取。", "rsec": "选择报告", "rhata": "该文件不是有效的 Port Guard 报告。", "racik": "开放端口", "rizin": "允许", "rbek": "在允许列表中", "rfazla": "意外开放"}};
 for(const l in RT)Object.assign(T[l],RT[l]);
+for(const [l,v] of Object.entries({"tr": {"low": "düşük", "medium": "orta", "high": "yüksek", "unknown": "bilinmiyor", "tcp": "Yalnızca TCP portları taranır; UDP kapsam dışıdır."}, "en": {"low": "low", "medium": "medium", "high": "high", "unknown": "unknown", "tcp": "Only TCP ports are scanned; UDP is not covered."}, "es": {"low": "bajo", "medium": "medio", "high": "alto", "unknown": "desconocido", "tcp": "Solo se analizan puertos TCP; UDP no está incluido."}, "ru": {"low": "низкий", "medium": "средний", "high": "высокий", "unknown": "неизвестно", "tcp": "Проверяются только TCP-порты; UDP не проверяется."}, "fr": {"low": "faible", "medium": "moyen", "high": "élevé", "unknown": "inconnu", "tcp": "Seuls les ports TCP sont analysés ; l’UDP n’est pas couvert."}, "zh": {"low": "低风险", "medium": "中风险", "high": "高风险", "unknown": "未知", "tcp": "仅扫描 TCP 端口，不包括 UDP。"}}))Object.assign(T[l],v);
 let veri=null,hatali=false;
 // Dosya içeriği yalnızca textContent ile yazılır (HTML olarak çalıştırılmaz)
 function ekle(ust,etiket,yazi,sinif){const e=document.createElement(etiket);e.textContent=yazi;if(sinif)e.className=sinif;ust.append(e);return e}
@@ -135,7 +137,7 @@ function raporCiz(){
   ekle(k,"p",`${f.length} ${d.racik}, ${izinli} ${d.rizin}, ${f.length-izinli} ${d.rfazla}`);
   [...f].sort((a,b)=>a.allowed-b.allowed).forEach(x=>{
     const kutu=ekle(k,"div","","bulgu"+(x.allowed&&x.risk!=="high"?"":" kotu"));
-    ekle(kutu,"b",`${x.port} ${x.service} (${x.allowed?d.rbek:d.rfazla}, ${x.risk})`);
+    ekle(kutu,"b",`${x.port} ${x.service==="unknown"?d.unknown:x.service} (${x.allowed?d.rbek:d.rfazla}, ${["low","medium","high"].includes(x.risk)?d[x.risk]:x.risk})`);
     for(const m of [x.description,x.fix]){const y=m&&(m[l]||m.en);if(y)ekle(kutu,"p",y)}
   });
 }
